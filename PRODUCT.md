@@ -1,0 +1,32 @@
+# Product
+
+## What it is
+shariquebaig.com: the personal consultancy site of Sharique Baig, an application security and full-stack engineer. Static HTML/CSS/JS on GitHub Pages. Two pages: `index.html` (pitch) and `projects.html` (case files).
+
+## Platform
+web
+
+## Who it is for
+- **Development agencies** that build software but have no in-house security team, and need white-label penetration tests and audits so their clients pass vendor assessments.
+- **Funded startups and incubators** that need a secure MVP built right the first time, or ongoing fractional DevSecOps/GRC.
+
+## The one belief
+"This person produces the rigorous, client-ready report my customer will read, and can also fix what it finds."
+
+## Primary action
+Book a partnership call (Calendly: https://calendly.com/shariquebaig/new-meeting). Secondary: read the case files.
+
+## Proof inventory
+- Roles: Application Security Intern at Securiti.ai (a Veeam company); GRC Intern at NCERT Pakistan; independent security consultant; full-stack builds for ImpactAlign, PSC Bundle, HEW Foundation.
+- Case files with real, sanitized findings and severities (Watch Bazar, university portal, bug bounty, Securiti.ai, NCERT, agentic AI framework, SSRF engine, MedAssist, ImpactAlign, PSC Bundle, HEW Foundation).
+- Headline figures (kept by owner's choice): 10+ enterprise projects, 40+ vulnerabilities remediated, 1 proprietary AI security tool, 100% delivery rate.
+- Certifications: ISC2 CC (in progress), Google Cybersecurity Professional Certificate (2026).
+- Not yet available: headshot, report excerpt, client testimonial.
+
+## Tone
+Precise, plain, unhyped. Written like a findings report: specific nouns, real numbers, no hacker theatre.
+
+## Constraints
+- Case studies are sanitized; confidential client names stay withheld.
+- No build step, no framework, no dependencies.
+- Existing deep links `projects.html?tab=caseN` must keep working.

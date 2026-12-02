@@ -5,17 +5,19 @@ const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
+  const setMenu = (open, returnFocus) => {
+    navLinks.classList.toggle('open', open);
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.textContent = open ? 'Close' : 'Menu';
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.textContent = 'Menu';
-    });
+    if (!open && returnFocus) navToggle.focus();
+  };
+  const isOpen = () => navLinks.classList.contains('open');
+  navToggle.addEventListener('click', () => setMenu(!isOpen()));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  // Escape or a tap anywhere outside the header closes it
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) setMenu(false, true); });
+  document.addEventListener('pointerdown', e => {
+    if (isOpen() && !e.target.closest('.site-header')) setMenu(false);
   });
 }
 
@@ -44,6 +46,7 @@ casePanels.forEach(panel => {
 
   const toggle = () => {
     const wasActive = panel.classList.contains('active');
+    const before = header.getBoundingClientRect().top;
     casePanels.forEach(p => {
       p.classList.remove('active');
       const h = p.querySelector('.accordion-toggle');
@@ -53,6 +56,10 @@ casePanels.forEach(panel => {
       panel.classList.add('active');
       header.setAttribute('aria-expanded', 'true');
     }
+    // Keep the tapped header under the finger when a panel above it collapses
+    // (a no-op where the browser's own scroll anchoring already did this)
+    const shift = header.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
   };
   header.addEventListener('click', toggle);
   header.addEventListener('keydown', e => {
@@ -126,10 +133,13 @@ if (copyBtn) {
     return;
   }
 
-  // Elements that rise into place, staggered within their group
-  const groups = [
+  // Elements that rise into place, staggered within their group.
+  // On phones people scroll fast and constantly, so only section heads rise;
+  // row-by-row reveals there leave blank space after a flick or an anchor jump.
+  const phoneReveal = window.matchMedia('(max-width: 640px)').matches;
+  const groups = phoneReveal ? ['.sec-head', '.page-head > .container > *'] : [
     '.sec-head', '.halves .half', '.bridge', '.figures > div',
-    '.ledger tbody tr', '.xp-row', '.step', '.tool-cols > div', '.creds .cred',
+    '.ledger tbody tr', '.xp-row', '.step', '.creds .cred',
     '.page-head > .container > *', '.case-panel', '.contact .container > *'
   ];
   groups.forEach(sel => {
@@ -139,7 +149,7 @@ if (copyBtn) {
       const p = el.parentElement;
       const i = seen.get(p) || 0;
       seen.set(p, i + 1);
-      el.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
+      el.style.setProperty('--d', Math.min(i, 4) * 60 + 'ms');
     });
   });
 
@@ -279,6 +289,8 @@ if (copyBtn) {
   const wrap = document.getElementById('halves');
   if (!wrap) return;
   const halves = [...wrap.querySelectorAll('.half')];
+  const phone = window.matchMedia('(max-width: 640px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let leaveTimer = null;
 
   function setActive(half) {
@@ -302,7 +314,12 @@ if (copyBtn) {
       leaveTimer = setTimeout(() => setActive(null), 120);
     });
     h.querySelector('.blind-toggle').addEventListener('click', () => {
-      setActive(h.classList.contains('show-blind') ? null : h);
+      const opening = !h.classList.contains('show-blind');
+      setActive(opening ? h : null);
+      // On phones the panel opens below the card: bring it into view
+      if (opening && phone.matches) {
+        requestAnimationFrame(() => h.querySelector('.blind').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }));
+      }
     });
     h.querySelector('.blind-close').addEventListener('click', () => {
       setActive(null);
@@ -318,6 +335,7 @@ if (copyBtn) {
   if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const steps = [...list.querySelectorAll('.step')];
   const DWELL = 2600, HOLD = 2600;
+  const phone = window.matchMedia('(max-width: 640px)');
   list.style.setProperty('--dwell', DWELL + 'ms');
   let i = -1, timer = null, remaining = 0, startedAt = 0, paused = false, visible = false;
 
@@ -325,7 +343,8 @@ if (copyBtn) {
   function advance() {
     if (i >= 0) { steps[i].classList.remove('on'); steps[i].classList.add('done'); }
     i += 1;
-    if (i >= steps.length) {          // all done: hold, then start over
+    if (i >= steps.length) {          // all done: on phones stop here; elsewhere hold, then start over
+      if (phone.matches) { clearTimeout(timer); next = () => {}; remaining = 0; return; }
       i = -1;
       arm(HOLD, () => { clearAll(); advance(); });
       return;
@@ -387,13 +406,26 @@ if (copyBtn) {
     }));
   }
 
-  // Engagement rows expand on tap (phone only; desktop shows everything)
-  document.querySelectorAll('#engagements .ledger tbody tr').forEach(tr => {
-    tr.setAttribute('tabindex', '0');
+  // Engagement rows expand on tap (phone only; desktop shows everything).
+  // They are buttons only while the phone layout is active.
+  const rows = [...document.querySelectorAll('#engagements .ledger tbody tr')];
+  const syncRows = () => rows.forEach(tr => {
+    if (phone.matches) {
+      tr.setAttribute('role', 'button');
+      tr.setAttribute('tabindex', '0');
+      tr.setAttribute('aria-expanded', String(tr.classList.contains('open')));
+    } else {
+      tr.classList.remove('open');
+      ['role', 'tabindex', 'aria-expanded'].forEach(a => tr.removeAttribute(a));
+    }
+  });
+  rows.forEach(tr => {
     const toggle = () => { if (phone.matches) { tr.classList.toggle('open'); tr.setAttribute('aria-expanded', String(tr.classList.contains('open'))); } };
     tr.addEventListener('click', toggle);
     tr.addEventListener('keydown', e => { if (phone.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
   });
+  syncRows();
+  phone.addEventListener('change', syncRows);
 
   // Bottom action bar
   const onProjects = /projects/.test(location.pathname);
@@ -421,4 +453,14 @@ if (copyBtn) {
   if (nav) new MutationObserver(() => { if (nav.classList.contains('open')) blockers.add('menu'); else blockers.delete('menu'); sync(); })
     .observe(nav, { attributes: true, attributeFilter: ['class'] });
   if (!document.querySelector('.hero-actions')) { /* projects page: show immediately */ sync(); }
+})();
+
+// ── Infinite loops (logo marquee, tool and vulnerability belts) pause while off screen ──
+(function () {
+  const loops = document.querySelectorAll('.logo-marquee, .belt');
+  if (!loops.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting));
+  }, { rootMargin: '100px 0px' });
+  loops.forEach(el => io.observe(el));
 })();
