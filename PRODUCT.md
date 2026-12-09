@@ -1,7 +1,7 @@
 # Product
 
 ## What it is
-shariquebaig.com: the personal consultancy site of Sharique Baig, an application security and full-stack engineer. Static HTML/CSS/JS on GitHub Pages. Two pages: `index.html` (pitch) and `projects.html` (case files).
+shariquebaig.com: the personal consultancy site of Sharique Baig, an application security and full-stack engineer. Static HTML/CSS/JS on GitHub Pages. Three pages: `index.html` (pitch), `projects.html` (case files) and `ai.html` (AI work: voice, agents, inference). The home page keeps the security pitch and adds one row of three links into `ai.html`.
 
 ## Platform
 web

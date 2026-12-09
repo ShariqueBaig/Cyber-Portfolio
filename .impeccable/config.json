@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-12T06:41:48.939Z",
+        "reason": "measured in browser: all oklch text/background pairs >=4.97:1 (light) and >=6.17:1 (dark); detector cannot resolve oklch tokens"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "projects.html"
+        ],
+        "createdAt": "2026-11-12T06:41:49.425Z",
+        "reason": "measured in browser: all oklch text/background pairs >=4.97:1 (light) and >=6.17:1 (dark); detector cannot resolve oklch tokens"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-12T06:43:17.736Z",
+        "reason": "rendered-page detect at localhost:8080 reports zero cramped-padding; source-only scan misses padding-block set in css/style.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "projects.html"
+        ],
+        "createdAt": "2026-11-12T06:43:18.180Z",
+        "reason": "rendered-page detect at localhost:8080 reports zero cramped-padding; source-only scan misses padding-block set in css/style.css"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-12T08:08:23.982Z",
+        "reason": "user requested a rotating trusted-by logo carousel; pauses on hover/focus, static under reduced motion"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "projects.html"
+        ],
+        "createdAt": "2026-11-12T08:08:24.186Z",
+        "reason": "projects.html has no marquee; finding comes from the shared .logo-track rule in css/style.css"
+      }
+    ]
+  }
+}

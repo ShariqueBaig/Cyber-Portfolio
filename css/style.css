@@ -801,3 +801,4 @@ h1, h2, h3 { overflow-wrap: break-word; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .btn:hover svg, .ledger tr.row-link:hover .go { transform: none; }
 }
+

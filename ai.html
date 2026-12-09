@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eceee7">
+  <meta name="color-scheme" content="light">
+  <title>AI work | Sharique Baig</title>
+  <meta name="description"
+    content="AI systems Sharique Baig has built: a voice clinical copilot with live speech-to-text, an agentic LLM framework with guardrails, and LLaMA 2 running inside an operating system kernel.">
+  <meta name="keywords" content="AI engineer, LLM agents, Claude, voice AI, speech-to-text, Docker, AWS, model inference">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="navbar">
+    <div class="container">
+      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#engagements">Engagements</a></li>
+        <li><a href="projects.html">Case files</a></li>
+        <li><a href="ai.html" class="active">AI work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#toolbox">Tools</a></li>
+        <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>AI work</h1>
+        <p>I build the AI systems, not only the tests around them: LLM agents with guardrails, live speech pipelines, and models I run on my own hardware. Three builds below, with what each one had to solve.</p>
+        <div class="hero-actions">
+          <a href="mailto:shariquebaig0@gmail.com" class="btn btn-primary">
+            Email me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="btn btn-quiet">Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: voice -->
+    <section class="sec" id="medassist">
+      <div class="container">
+        <div class="sec-grid">
+          <div class="sec-head">
+            <span class="caps">Build 01 · Voice and speech</span>
+            <h2>MedAssist AI</h2>
+            <p>A telemedicine product where the doctor gets live suggestions during the consultation. Audio is transcribed as it is spoken, so the assistant works on the current sentence, not on a recording made afterwards.</p>
+            <div class="case-meta" style="margin-top: 1.25rem;">
+              <span class="case-meta-tag">Gemini 2.5</span>
+              <span class="case-meta-tag">WebRTC</span>
+              <span class="case-meta-tag">Node.js</span>
+              <span class="case-meta-tag">Docker</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="case-stats" style="margin-top: 0;">
+              <div class="case-stat">
+                <div class="case-stat-num">Live</div>
+                <div class="case-stat-label">Transcription</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">E2EE</div>
+                <div class="case-stat-label">Consultation audio</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">Docker</div>
+                <div class="case-stat-label">Service set</div>
+              </div>
+            </div>
+
+            <div class="findings-list">
+              <div class="finding-item">
+                <span class="severity-badge tag">Speech</span>
+                <div class="finding-text">
+                  <h4>The note is written while the patient talks</h4>
+                  <p>Speech-to-text runs on the live consultation stream and turns it into structured clinical notes. The doctor does not dictate after the visit.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">LLM</span>
+                <div class="finding-text">
+                  <h4>Triage and specialist routing</h4>
+                  <p>Gemini 2.5 Flash-Lite reads the transcript and returns a symptom list, a triage level and a suggested specialist. The doctor sees hints and keeps the decision.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Latency</span>
+                <div class="finding-text">
+                  <h4>Audio that keeps up with speech</h4>
+                  <p>WebRTC carries the call and Socket.io pushes transcript events. The service set runs in containers, and the app is a PWA that still works on a weak phone connection.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Safety</span>
+                <div class="finding-text">
+                  <h4>Patient data treated as patient data</h4>
+                  <p>End-to-end encrypted calls and role-based access, because a clinical assistant that leaks a transcript is worse than no assistant.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="ledger-note">Full case file: <a href="projects.html?tab=case2">MedAssist AI</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: agents -->
+    <section class="sec" id="agents">
+      <div class="container">
+        <div class="sec-grid">
+          <div class="sec-head">
+            <span class="caps">Build 02 · Agent systems</span>
+            <h2>Agentic AI framework</h2>
+            <p>A multi-agent system that tests an application the way a person would: it maps the surface, picks the next test, runs it, and writes the finding. Built during my application security internship at Securiti.ai, a Veeam company.</p>
+            <div class="case-meta" style="margin-top: 1.25rem;">
+              <span class="case-meta-tag">Claude</span>
+              <span class="case-meta-tag">Python</span>
+              <span class="case-meta-tag">Guardrails</span>
+              <span class="case-meta-tag">Human in the loop</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="case-stats" style="margin-top: 0;">
+              <div class="case-stat">
+                <div class="case-stat-num">20+</div>
+                <div class="case-stat-label">Findings, up to critical</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">3</div>
+                <div class="case-stat-label">Agent layers</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">HITL</div>
+                <div class="case-stat-label">Risky actions</div>
+              </div>
+            </div>
+
+            <div class="findings-list">
+              <div class="finding-item">
+                <span class="severity-badge tag">Structure</span>
+                <div class="finding-text">
+                  <h4>An orchestrator that routes the work</h4>
+                  <p>A planner splits the target into modules and gives each one to a specialist sub-agent. Every agent has its own tool set, so a scanning agent never gets write access.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Memory</span>
+                <div class="finding-text">
+                  <h4>Context that survives the run</h4>
+                  <p>Notes on each endpoint and data model, with a changelog, are kept between runs. On the second pass the agents skip what is already covered and go deeper.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Safety</span>
+                <div class="finding-text">
+                  <h4>Guardrails before the tool call</h4>
+                  <p>Tiered permissions, a pre-execution check on every action, and human approval for anything destructive. The system stops and asks instead of guessing.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Result</span>
+                <div class="finding-text">
+                  <h4>Findings a client can act on</h4>
+                  <p>The pipeline wrote CVSS-scored reports with reproduction steps. On production-candidate builds it found 20+ issues, up to critical, including cross-module access control gaps that single-scope scanners miss.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="ledger-note">Full case file: <a href="projects.html?tab=case7">agentic pentest framework</a>. The security side of it: <a href="projects.html?tab=case1">Securiti.ai</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: inference -->
+    <section class="sec" id="kernel">
+      <div class="container">
+        <div class="sec-grid">
+          <div class="sec-head">
+            <span class="caps">Build 03 · Inference and systems</span>
+            <h2>LLaMA 2 inside an OS kernel</h2>
+            <p>A language model has to fit somewhere. I made LLaMA 2 run inside xv6, a small teaching operating system, to learn what breaks when the model has almost no memory to work with.</p>
+            <div class="case-meta" style="margin-top: 1.25rem;">
+              <span class="case-meta-tag">C</span>
+              <span class="case-meta-tag">x86 assembly</span>
+              <span class="case-meta-tag">QEMU</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="case-stats" style="margin-top: 0;">
+              <div class="case-stat">
+                <div class="case-stat-num">xv6</div>
+                <div class="case-stat-label">Host system</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">C + asm</div>
+                <div class="case-stat-label">Code</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">Custom</div>
+                <div class="case-stat-label">Weight transfer</div>
+              </div>
+            </div>
+
+            <div class="findings-list">
+              <div class="finding-item">
+                <span class="severity-badge tag">Drivers</span>
+                <div class="finding-text">
+                  <h4>Hardware access from inside the kernel</h4>
+                  <p>Wrote the device drivers the model needs to read weights and write output, with no user-space runtime underneath it.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Memory</span>
+                <div class="finding-text">
+                  <h4>Making the weights fit</h4>
+                  <p>Changed kernel memory management so the model gets the space it needs while the rest of the system keeps running.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Transport</span>
+                <div class="finding-text">
+                  <h4>Moving the weights, one block at a time</h4>
+                  <p>A custom FTP-style protocol sends model weights from the host into the running kernel image, because there was no other path in.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="ledger-note">Why it matters: the same problem shows up in production, where a model must run inside a memory limit you do not control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Also -->
+    <section class="sec" id="also">
+      <div class="container">
+        <div class="sec-grid">
+          <div class="sec-head">
+            <h2>Also in the drawer</h2>
+            <p>Smaller AI work, in the same pattern: a narrow problem, a measured result.</p>
+          </div>
+
+          <div>
+            <table class="ledger">
+              <thead>
+                <tr><th scope="col" class="kind">Type</th><th scope="col">Work</th><th scope="col">Outcome</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-link">
+                  <td class="kind"><span class="kindtag">Research</span></td>
+                  <td><a class="row-a" href="https://github.com/ShariqueBaig" target="_blank" rel="noopener">SecureCode-FL</a><small>Federated learning, Flower and TensorFlow</small></td>
+                  <td>80.00% accuracy against 86.32% centralised on 471 samples, with the code never leaving the client. First author, accepted at ICICT 2027.</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link">
+                  <td class="kind"><span class="kindtag build">Build</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case9">ImpactAlign</a><small>Gemini inside Edge Functions</small></td>
+                  <td>Research and startups mapped to the UN SDGs, with prompt-injection guardrails and row-level security around unpublished work.</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link">
+                  <td class="kind"><span class="kindtag build">Build</span></td>
+                  <td><a class="row-a" href="index.html#experience">Kenna</a><small>Self-healing GUI automation, final year project</small></td>
+                  <td>A verified LLM fallback took the success rate from 0% to 100% on three UI-drift configurations in a controlled testbed.</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ledger-note">Stack across the work above: Python, TypeScript, Node.js, Docker, Ubuntu, AWS, PostgreSQL, GitHub Actions. Claude Code is how I write most of it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Building something with AI?</h2>
+        <p>Tell me what the system has to do and what it has to run on. If it has to hold up under testing, that is the part I do too.</p>
+
+        <div class="contact-actions">
+          <a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="btn btn-primary">
+            Book a partnership call
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <span class="contact-group">
+            <button class="contact-copy" id="copyEmail" title="Copy email address" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+            <span class="copy-note" id="copyNote" role="status"></span>
+          </span>
+          <a href="mailto:shariquebaig0@gmail.com" class="contact-link">Email</a>
+          <a href="https://linkedin.com/in/shariquebaig" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+          <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Sharique Baig</span>
+      <span>Available for agency partnerships and product builds</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
