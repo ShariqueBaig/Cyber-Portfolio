@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eceee7">
+  <meta name="color-scheme" content="light">
+  <title>I broke into my own telemedicine app, then rebuilt it | Sharique Baig</title>
+  <meta name="description" content="A self-audit of a telemedicine demo: anyone could read any patient record. What was wrong, how it was fixed, and the tests that prove it.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="../favicon_io/site.webmanifest">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="navbar">
+    <div class="container">
+      <a href="../index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#engagements">Engagements</a></li>
+        <li><a href="../projects.html">Case files</a></li>
+        <li><a href="../ai.html">AI work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#process">Process</a></li>
+        <li><a href="../index.html#toolbox">Tools</a></li>
+        <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+  <article class="container study">
+    <a class="crumb" href="../projects.html">Case files</a>
+    <h1>I broke into my own telemedicine app, then rebuilt it</h1>
+    <p class="lede">I built MedAssist during an internship. It had sign-in pages, doctor and patient roles, video calls and AI. Months later I reviewed it like an attacker, and the sign-in turned out to be decoration.</p>
+    <dl><dt>Target</dt><dd>My own code. A demo with sample records, never used by real patients</dd>
+      <dt>Method</dt><dd>Source review, then a rebuild with a test for each main flaw</dd>
+      <dt>Result</dt><dd>Seven main problems fixed in version 3, which is live</dd>
+      <dt>Check it</dt><dd><a href="https://medassist-sharique.azurewebsites.net">Live demo</a>, <a href="https://github.com/ShariqueBaig/Zetsol-Internship">source and tests</a></dd></dl>
+
+    <h2>The main flaw: the server never asked who you were</h2>
+    <p>Signing in checked the password, then saved the user in the browser. The server kept no session, so every other route answered anyone. Changing the number in the address was enough to read another patient's history:</p>
+    <pre><code>// version 2: no session, no ownership check
+app.get(&#x27;/api/patients/:id&#x27;, (req, res) =&gt; {
+    const patient = get(&#x27;SELECT ... medical_history ... WHERE id = ?&#x27;, [req.params.id]);
+    res.json(patient);
+});</code></pre>
+    <p>Writing was open too. A stranger could change a medical history or issue a prescription. The pages looked secure because the interface hid the buttons, and nothing behind it said no.</p>
+
+    <h2>What else was wrong</h2>
+    <div class="scroll"><table><thead><tr><th>Problem</th><th>What it allowed</th><th>Fix</th></tr></thead><tbody>
+      <tr><td>Chat, notes and AI replies inserted as HTML</td><td>Script running in a doctor's browser</td><td>Text is only ever set as text, and the content policy blocks inline scripts</td></tr>
+      <tr><td>Call rooms trusted the client</td><td>Joining or ending someone else's visit</td><td>Identity comes from the session, and access from the appointment</td></tr>
+      <tr><td>AI key kept in each browser</td><td>Key theft</td><td>All AI calls go through the server, with a daily limit</td></tr>
+      <tr><td>No check when saving a booking</td><td>Two patients in one slot</td><td>A unique index in the database</td></tr>
+      <tr><td>Invented symptoms shown when no chat existed</td><td>A doctor acting on false data</td><td>The patient's own words, or a clear "no chat"</td></tr>
+    </tbody></table></div>
+    <p>The last one is not a classic vulnerability, but I rate it among the worst. It was a leftover placeholder that looked exactly like a real summary.</p>
+
+    <h2>How the rebuild decides who sees what</h2>
+    <p>Each private route requires a session, and the query itself includes the owner. A doctor asking for another doctor's appointment gets "not found":</p>
+    <pre><code>// version 3
+db.get(&#x27;SELECT * FROM appointments WHERE id = ? AND doctor_id = ?&#x27;, [id, req.user.id])
+    || fail(404, &#x27;Appointment not found.&#x27;);</code></pre>
+    <p>Each time a doctor opens a record, it is logged. Patients can read that log, and database triggers refuse to edit or delete it.</p>
+
+    <h2>Keeping AI in its place</h2>
+    <p>Fixed rules look for emergencies before a model is called, so a persuasive message cannot talk the AI out of an emergency warning. Replies are checked against a fixed shape, and the AI cannot book, prescribe or change a record.</p>
+
+    <h2>Proof</h2>
+    <p>40 automated tests cover access between accounts, call privacy, double booking, sessions and bad AI output. Moving to a cloud host exposed one more: Azure adds a port to each visitor's address, so the password-guessing limit would have reset on every connection. I fixed it before launch, with a test.</p>
+
+    <h2>Limits</h2>
+    <p>I tested my own work, which is weaker than an independent review. It is still a demo: there is no encryption at rest or two-step sign-in for doctors, and no clinician has reviewed the emergency rules. The full list is in the <a href="https://github.com/ShariqueBaig/Zetsol-Internship/blob/main/docs/SECURITY.md">security notes</a>.</p>
+
+    <h2>What I took from it</h2>
+    <p>Hiding a button is not access control. I now test the API directly before I look at a single page.</p>
+  </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Sharique Baig</span>
+      <span>Available for agency partnerships and product builds</span>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
