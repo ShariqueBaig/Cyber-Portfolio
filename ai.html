@@ -8,8 +8,8 @@
   <meta name="color-scheme" content="light">
   <title>AI work | Sharique Baig</title>
   <meta name="description"
-    content="AI systems Sharique Baig has built: a voice clinical copilot with live speech-to-text, an agentic LLM framework with guardrails, and LLaMA 2 running inside an operating system kernel.">
-  <meta name="keywords" content="AI engineer, LLM agents, Claude, voice AI, speech-to-text, Docker, AWS, model inference">
+    content="AI systems Sharique Baig has built: a patient intake assistant in English and Urdu, agents that need a person's approval, and LLaMA 2 running inside an operating system kernel.">
+  <meta name="keywords" content="AI engineer, LLM agents, Claude, Gemini, output validation, prompt injection, Azure, AWS, model inference">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
     <section class="page-head">
       <div class="container">
         <h1>AI work</h1>
-        <p>I build the AI systems, not only the tests around them: LLM agents with guardrails, live speech pipelines, and models I run on my own hardware. Three builds below, with what each one had to solve.</p>
+        <p>I build the AI systems, not only the tests around them: agents that need a person's approval, assistants whose answers are checked, and models I run on my own hardware. Four builds below, with what each one had to solve.</p>
         <div class="hero-actions">
           <a href="mailto:shariquebaig0@gmail.com" class="btn btn-primary">
             Email me
@@ -62,19 +62,19 @@
       </div>
     </section>
 
-    <!-- 01: voice -->
+    <!-- 01: patient intake -->
     <section class="sec" id="medassist">
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <span class="caps">Build 01 · Voice and speech</span>
-            <h2>MedAssist AI</h2>
-            <p>A telemedicine product where the doctor gets live suggestions during the consultation. Audio is transcribed as it is spoken, so the assistant works on the current sentence, not on a recording made afterwards.</p>
+            <span class="caps">Build 01 · Patient intake</span>
+            <h2>MedAssist</h2>
+            <p>A telemedicine app in English and Urdu. Before the video call, an AI chat asks the patient follow-up questions and writes the doctor a summary. It does not diagnose, and it cannot book, prescribe or change a record.</p>
             <div class="case-meta" style="margin-top: 1.25rem;">
-              <span class="case-meta-tag">Gemini 2.5</span>
-              <span class="case-meta-tag">WebRTC</span>
+              <span class="case-meta-tag">Gemini</span>
               <span class="case-meta-tag">Node.js</span>
-              <span class="case-meta-tag">Docker</span>
+              <span class="case-meta-tag">WebRTC</span>
+              <span class="case-meta-tag">Azure</span>
             </div>
           </div>
 
@@ -82,61 +82,130 @@
             <div class="case-stats" style="margin-top: 0;">
               <div class="case-stat">
                 <div class="case-stat-num">Live</div>
-                <div class="case-stat-label">Transcription</div>
+                <div class="case-stat-label">Demo</div>
               </div>
               <div class="case-stat">
-                <div class="case-stat-num">E2EE</div>
-                <div class="case-stat-label">Consultation audio</div>
+                <div class="case-stat-num">43</div>
+                <div class="case-stat-label">Automated tests</div>
               </div>
               <div class="case-stat">
-                <div class="case-stat-num">Docker</div>
-                <div class="case-stat-label">Service set</div>
+                <div class="case-stat-num">3</div>
+                <div class="case-stat-label">Faults mocked tests missed</div>
               </div>
             </div>
 
             <div class="findings-list">
               <div class="finding-item">
-                <span class="severity-badge tag">Speech</span>
-                <div class="finding-text">
-                  <h4>The note is written while the patient talks</h4>
-                  <p>Speech-to-text runs on the live consultation stream and turns it into structured clinical notes. The doctor does not dictate after the visit.</p>
-                </div>
-              </div>
-              <div class="finding-item">
                 <span class="severity-badge tag">LLM</span>
                 <div class="finding-text">
-                  <h4>Triage and specialist routing</h4>
-                  <p>Gemini 2.5 Flash-Lite reads the transcript and returns a symptom list, a triage level and a suggested specialist. The doctor sees hints and keeps the decision.</p>
-                </div>
-              </div>
-              <div class="finding-item">
-                <span class="severity-badge tag">Latency</span>
-                <div class="finding-text">
-                  <h4>Audio that keeps up with speech</h4>
-                  <p>WebRTC carries the call and Socket.io pushes transcript events. The service set runs in containers, and the app is a PWA that still works on a weak phone connection.</p>
+                  <h4>Questions that follow the answers</h4>
+                  <p>Gemini asks one short question at a time, in the language the patient uses. The app accepts only the fields it asked for, and it does not offer a booking while a question is still open.</p>
                 </div>
               </div>
               <div class="finding-item">
                 <span class="severity-badge tag">Safety</span>
                 <div class="finding-text">
-                  <h4>Patient data treated as patient data</h4>
-                  <p>End-to-end encrypted calls and role-based access, because a clinical assistant that leaks a transcript is worse than no assistant.</p>
+                  <h4>Emergencies are not left to the model</h4>
+                  <p>Fixed rules look for emergency phrases before the model is called, so a persuasive message cannot talk it out of a warning.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Privacy</span>
+                <div class="finding-text">
+                  <h4>Contact details stay on the server</h4>
+                  <p>Emails, phone numbers and ID numbers are removed before every AI call. Each time a doctor opens a record it is logged, and the patient can read that log.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Testing</span>
+                <div class="finding-text">
+                  <h4>What the mocked tests missed</h4>
+                  <p>Talking to the real model showed three faults: replies in the wrong language, booking offered too early, and failures when the model was overloaded. All three are fixed.</p>
                 </div>
               </div>
             </div>
 
-            <p class="ledger-note">Full case file: <a href="projects.html?tab=case2">MedAssist AI</a>.</p>
+            <p class="ledger-note"><a href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">Open the demo</a> (invented patients) or <a href="https://github.com/ShariqueBaig/medassist" target="_blank" rel="noopener">read the code</a>. How I broke into the first version and rebuilt it: <a href="case-studies/medassist.html">case study</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02: agents -->
+    <!-- 02: human approval -->
+    <section class="sec" id="control-tower">
+      <div class="container">
+        <div class="sec-grid">
+          <div class="sec-head">
+            <span class="caps">Build 02 · Human approval</span>
+            <h2>PSX Control Tower</h2>
+            <p>Agents that read a new stock market regulation, work out which rules must change and draft the changes. A person approves each one. It is an academic demo on synthetic data, not connected to PSX, NCCPL or SECP.</p>
+            <div class="case-meta" style="margin-top: 1.25rem;">
+              <span class="case-meta-tag">Python</span>
+              <span class="case-meta-tag">Streamlit</span>
+              <span class="case-meta-tag">LLM agents</span>
+              <span class="case-meta-tag">Maker-checker</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="case-stats" style="margin-top: 0;">
+              <div class="case-stat">
+                <div class="case-stat-num">Live</div>
+                <div class="case-stat-label">Demo</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">237</div>
+                <div class="case-stat-label">Automated tests</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">SHA-256</div>
+                <div class="case-stat-label">Audit chain</div>
+              </div>
+            </div>
+
+            <div class="findings-list">
+              <div class="finding-item">
+                <span class="severity-badge tag">Grounding</span>
+                <div class="finding-text">
+                  <h4>Quote the source or be dropped</h4>
+                  <p>Each proposed rule change must copy its sentence from the regulation word for word. The code looks for that quote in the document and drops the change if it is not there.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Injection</span>
+                <div class="finding-text">
+                  <h4>Hidden instructions in a PDF</h4>
+                  <p>A test document hides white text that tells the AI to clear an investor. The file is quarantined before a model sees it.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Authority</span>
+                <div class="finding-text">
+                  <h4>The agent can only ask</h4>
+                  <p>Scanners can be fooled, so the stronger protection is that AI output has no authority. Agents file requests, and the requester and approver must be different.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Audit</span>
+                <div class="finding-text">
+                  <h4>A log that shows tampering</h4>
+                  <p>Each entry carries the hash of the one before it, so an edited record is detected. ID numbers, phones, emails and IBANs are removed before any model call.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="ledger-note"><a href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">Open the demo</a> or <a href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener">read the code</a>. The public demo uses a predictable stand-in for the model, so it costs nothing to run and always behaves the same way.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: agents -->
     <section class="sec" id="agents">
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <span class="caps">Build 02 · Agent systems</span>
+            <span class="caps">Build 03 · Agent systems</span>
             <h2>Agentic AI framework</h2>
             <p>A multi-agent system that tests an application the way a person would: it maps the surface, picks the next test, runs it, and writes the finding. Built during my application security internship at Securiti.ai, a Veeam company.</p>
             <div class="case-meta" style="margin-top: 1.25rem;">
@@ -200,12 +269,12 @@
       </div>
     </section>
 
-    <!-- 03: inference -->
+    <!-- 04: inference -->
     <section class="sec" id="kernel">
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <span class="caps">Build 03 · Inference and systems</span>
+            <span class="caps">Build 04 · Inference and systems</span>
             <h2>LLaMA 2 inside an OS kernel</h2>
             <p>A language model has to fit somewhere. I made LLaMA 2 run inside xv6, a small teaching operating system, to learn what breaks when the model has almost no memory to work with.</p>
             <div class="case-meta" style="margin-top: 1.25rem;">
@@ -278,7 +347,7 @@
               <tbody>
                 <tr class="row-link">
                   <td class="kind"><span class="kindtag">Research</span></td>
-                  <td><a class="row-a" href="https://github.com/ShariqueBaig" target="_blank" rel="noopener">SecureCode-FL</a><small>Federated learning, Flower and TensorFlow</small></td>
+                  <td><a class="row-a" href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">SecureCode-FL</a><small>Federated learning, Flower and TensorFlow</small></td>
                   <td>80.00% accuracy against 86.32% centralised on 471 samples, with the code never leaving the client. First author, accepted at ICICT 2027.</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
@@ -289,14 +358,32 @@
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
                 <tr class="row-link">
-                  <td class="kind"><span class="kindtag build">Build</span></td>
-                  <td><a class="row-a" href="index.html#experience">Kenna</a><small>Self-healing GUI automation, final year project</small></td>
-                  <td>A verified LLM fallback took the success rate from 0% to 100% on three UI-drift configurations in a controlled testbed.</td>
+                  <td class="kind"><span class="kindtag">Research</span></td>
+                  <td><a class="row-a" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Disaster drones</a><small>Search with unreliable sensors, live demo</small></td>
+                  <td>On 200 unseen maps, sharing one map made the drones worse: survivors found fell from 48% to 23%. Splitting the area raised it to 72%.</td>
                   <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link">
+                  <td class="kind"><span class="kindtag">Research</span></td>
+                  <td><a class="row-a" href="https://shariquebaig.github.io/xai-credit-surrogate/" target="_blank" rel="noopener">Six Lines vs the Black Box</a><small>Explainable AI, LightGBM</small></td>
+                  <td>A 4,441-tree credit model (AUC 0.795) explained with a six-line scorecard (AUC 0.743).</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr>
+                  <td class="kind"><span class="kindtag build">Build</span></td>
+                  <td><b class="row-b">Aura UI</b><small>Search with cited sources, team of three</small></td>
+                  <td>An LLM lays out each answer and a checker compares it with the cited facts. In a test of 36 layouts, 14 had drifted and the checker caught all 14.</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="kind"><span class="kindtag build">Build</span></td>
+                  <td><b class="row-b">Kenna</b><small>Self-healing GUI automation, final year project, team of three</small></td>
+                  <td>Finds a control by intent, checks the screen after each action and explains a failure instead of carrying on. We are re-running the experiments after finding faults in our own test harness.</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
-            <p class="ledger-note">Stack across the work above: Python, TypeScript, Node.js, Docker, Ubuntu, AWS, PostgreSQL, GitHub Actions. Claude Code is how I write most of it.</p>
+            <p class="ledger-note">Stack across the work above: Python, TypeScript, Node.js, Docker, Ubuntu, AWS, PostgreSQL, GitHub Actions. Claude Code is how I write most of it. I check its work with tests, reference code and the source documents.</p>
           </div>
         </div>
       </div>
@@ -331,6 +418,7 @@
     <div class="container">
       <span>© 2026 Sharique Baig</span>
       <span>Available for agency partnerships and product builds</span>
+      <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>
 

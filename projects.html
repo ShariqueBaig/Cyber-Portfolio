@@ -123,53 +123,54 @@
       <div class="case-panel" id="case2" data-kind="build">
         <div class="case-header accordion-toggle">
           <div>
-            <h3>MedAssist AI: Telemedicine Platform</h3>
-            <p>Full-stack development of a secure PWA with real-time AI clinical assistance.</p>
+            <h3>MedAssist: Telemedicine Platform</h3>
+            <p>A telemedicine app I broke into, then rebuilt, with an AI intake chat in English and Urdu.</p>
           </div>
           <div class="case-meta">
             <span class="case-meta-tag">Node.js</span>
             <span class="case-meta-tag">WebRTC</span>
-            <span class="case-meta-tag">Gemini 2.5</span>
+            <span class="case-meta-tag">Gemini</span>
+            <span class="case-meta-tag">Azure</span>
           </div>
                   <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
         </div>
         <div class="case-content">
         <div class="case-stats">
           <div class="case-stat">
-            <div class="case-stat-num">1</div>
-            <div class="case-stat-label">PWA Built</div>
+            <div class="case-stat-num">7</div>
+            <div class="case-stat-label">Main problems fixed</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-num">Live</div>
-            <div class="case-stat-label">AI Triage</div>
+            <div class="case-stat-num">43</div>
+            <div class="case-stat-label">Automated tests</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-num">µ</div>
-            <div class="case-stat-label">Microservices</div>
+            <div class="case-stat-num">EN/UR</div>
+            <div class="case-stat-label">Languages</div>
           </div>
         </div>
 
-        <p style="margin-bottom:1rem"><a href="case-studies/medassist.html">Read the case study: I broke into my own telemedicine app, then rebuilt it</a></p>
+        <p style="margin-bottom:1rem"><a href="case-studies/medassist.html">Read the case study: I broke into my own telemedicine app, then rebuilt it</a>, or <a href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">open the live demo</a>.</p>
         <div class="findings-list">
           <div class="finding-item">
-            <span class="severity-badge tag">Feature</span>
+            <span class="severity-badge tag">Security</span>
             <div class="finding-text">
-              <h4>Real-Time AI Clinical Copilot</h4>
-              <p>Integrated Gemini 2.5 Flash-Lite for AI-driven symptom triage and built a live copilot that provides differential diagnosis hints during real-time consultations.</p>
+              <h4>The server decides who sees a record</h4>
+              <p>Every private route needs a session, and a doctor who asks for another doctor's appointment gets "not found". Each time a record is opened it is logged, and the patient can read that log.</p>
             </div>
           </div>
           <div class="finding-item">
             <span class="severity-badge tag">Feature</span>
             <div class="finding-text">
-              <h4>Secure WebRTC Video & Audio</h4>
-              <p>Engineered low-latency, secure video calling with Socket.io, including real-time speech-to-text transcription for automated doctor notes.</p>
+              <h4>AI intake before the visit</h4>
+              <p>The chat asks follow-up questions and writes the doctor a summary. It does not diagnose. Contact details and ID numbers are removed before every AI call, and fixed rules catch emergencies.</p>
             </div>
           </div>
           <div class="finding-item">
-            <span class="severity-badge tag">Architecture</span>
+            <span class="severity-badge tag">Feature</span>
             <div class="finding-text">
-              <h4>Dockerized Microservices</h4>
-              <p>Deployed the entire infrastructure using Docker containers, ensuring scalable production environments and offline-first mobile performance.</p>
+              <h4>Video calls in private rooms</h4>
+              <p>WebRTC carries the call. Only the patient and doctor of that appointment can join, and the database refuses two bookings for the same slot.</p>
             </div>
           </div>
         </div>
@@ -765,6 +766,7 @@
     <div class="container">
       <span>© 2026 Sharique Baig</span>
       <span>Available for agency partnerships and product builds</span>
+      <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>
 
