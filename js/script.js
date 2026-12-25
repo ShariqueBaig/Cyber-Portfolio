@@ -81,14 +81,30 @@ if (tabParam) {
 }
 
 // ── Case file filters ──
+// A case can belong to several kinds: data-kind="build ai". ?kind=ai in the address picks one on load.
 const filters = document.querySelectorAll('.filter');
 filters.forEach(btn => {
   btn.addEventListener('click', () => {
     const kind = btn.dataset.kind;
     filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    casePanels.forEach(p => { p.hidden = kind !== 'all' && p.dataset.kind !== kind; });
+    const row = btn.parentElement; // on phones the row scrolls sideways: bring the choice into view
+    row.scrollLeft = btn.offsetLeft - row.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2;
+    casePanels.forEach(p => { p.hidden = kind !== 'all' && !p.dataset.kind.split(' ').includes(kind); });
   });
 });
+const kindParam = new URLSearchParams(window.location.search).get('kind');
+if (kindParam) [...filters].find(b => b.dataset.kind === kindParam)?.click();
+
+// ── Shared by home.js and hire.js ──
+// Slides the dark label of a segmented control to option n
+function slideSeg(seg, n, ms) {
+  const buttons = [...seg.querySelectorAll('button')], w = 100 / buttons.length;
+  const on = seg.querySelector('.seg-on');
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+  on.style.transition = ms ? `clip-path ${ms}ms cubic-bezier(0.77, 0, 0.175, 1)` : '';
+  on.style.clipPath = `inset(3px calc(${w * (buttons.length - 1 - n)}% + 3px) 3px calc(${w * n}% + 3px) round 1px)`;
+}
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ── Copy email ──
 const copyBtn = document.getElementById('copyEmail');
@@ -465,4 +481,26 @@ if (copyBtn) {
     entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting));
   }, { rootMargin: '100px 0px' });
   loops.forEach(el => io.observe(el));
+})();
+
+// ── Long pages on phones (body.fold): each detail is a heading that opens on tap; the first in a list starts open ──
+(function () {
+  if (!document.body.classList.contains('fold')) return;
+  const phone = window.matchMedia('(max-width: 640px)');
+  const items = [...document.querySelectorAll('.fold .finding-item')];
+  const setOpen = (it, open) => { it.classList.toggle('open', open); it.querySelector('h4').setAttribute('aria-expanded', String(open)); };
+  const sync = () => items.forEach(it => {
+    const h = it.querySelector('h4');
+    if (phone.matches) {
+      h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+      setOpen(it, it.classList.contains('open') || it === it.parentElement.firstElementChild);
+    } else ['role', 'tabindex', 'aria-expanded'].forEach(a => h.removeAttribute(a));
+  });
+  items.forEach(it => {
+    const toggle = () => { if (phone.matches) setOpen(it, !it.classList.contains('open')); };
+    it.addEventListener('click', e => { if (!e.target.closest('a, p')) toggle(); });
+    it.querySelector('h4').addEventListener('keydown', e => { if (phone.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
+  });
+  sync();
+  phone.addEventListener('change', sync);
 })();

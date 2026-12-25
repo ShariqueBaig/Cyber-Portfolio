@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eceee7">
   <meta name="color-scheme" content="light">
-  <title>AI work | Sharique Baig</title>
-  <meta name="description"
-    content="AI systems Sharique Baig has built: a patient intake assistant in English and Urdu, agents that need a person's approval, and LLaMA 2 running inside an operating system kernel.">
+  <title>AI engineering | Sharique Baig</title>
+  <meta name="description" content="AI agents with human approval, assistants in English and Urdu, and local models, built by a penetration tester who attacks them before launch.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI engineering | Sharique Baig">
+  <meta property="og:description" content="AI agents with human approval, assistants in English and Urdu, and local models, built by a penetration tester who attacks them before launch.">
   <meta name="keywords" content="AI engineer, LLM agents, Claude, Gemini, output validation, prompt injection, Azure, AWS, model inference">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +20,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
 
   <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
@@ -26,23 +29,22 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body>
+<body class="sub fold">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + AI engineering</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#demos">Live demos</a></li>
-        <li><a href="index.html#engagements">Engagements</a></li>
+        <li><a href="security.html">Security</a></li>
         <li><a href="projects.html">Case files</a></li>
-        <li><a href="ai.html" class="active">AI work</a></li>
+        <li><a href="ai.html" class="active" aria-current="page">AI engineering</a></li>
         <li><a href="index.html#experience">Experience</a></li>
         <li><a href="index.html#process">Process</a></li>
-        <li><a href="index.html#toolbox">Tools</a></li>
+        <li><a href="hire.html">For employers</a></li>
         <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
       </ul>
     </div>
@@ -51,15 +53,51 @@
   <main id="main">
     <section class="page-head">
       <div class="container">
-        <h1>AI work</h1>
-        <p>I build the AI systems, not only the tests around them: agents that need a person's approval, assistants whose answers are checked, and models I run on my own hardware. Four builds below, with what each one had to solve.</p>
+        <h1>AI engineering, tested like software</h1>
+        <p>I build agents that need a person’s approval, assistants whose answers are checked, and models that run on hardware you control. Then I attack them, because I am a penetration tester too.</p>
         <div class="hero-actions">
-          <a href="mailto:shariquebaig0@gmail.com" class="btn btn-primary">
-            Email me
+          <a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="btn btn-primary">
+            Book a call
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
           <a href="index.html#demos" class="btn btn-quiet">Try the live demos</a>
           <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="btn btn-quiet">Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-belt" aria-label="AI tools I use">
+      <div class="container">
+        <div class="belts">
+          <span class="caps belt-label">What I build with</span>
+          <div class="belt" style="--t:80s"><div class="belt-track">
+            <ul>
+              <li class="tile"><img src="assets/tools/claude.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
+              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI assistants</small></span></li>
+              <li class="tile"><img src="assets/tools/meta.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Llama 2</b><small>Local models</small></span></li>
+              <li class="tile"><img src="assets/tools/flower.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Flower</b><small>Federated learning</small></span></li>
+              <li class="tile"><img src="assets/tools/tensorflow.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>TensorFlow</b><small>Deep learning</small></span></li>
+              <li class="tile"><img src="assets/tools/shap.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SHAP</b><small>Explainable AI, with LIME</small></span></li>
+              <li class="tile"><img src="assets/tools/lightgbm.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>LightGBM</b><small>Boosted trees, with XGBoost</small></span></li>
+              <li class="tile"><img src="assets/tools/azure.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Azure AI Speech</b><small>English and Urdu voice</small></span></li>
+              <li class="tile"><img src="assets/tools/nvidia.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>CUDA</b><small>GPU computing</small></span></li>
+              <li class="tile"><img src="assets/tools/streamlit.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Streamlit</b><small>AI apps and demos</small></span></li>
+              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude Code</b><small>AI-assisted coding</small></span></li>
+            </ul>
+            <ul aria-hidden="true">
+              <li class="tile"><img src="assets/tools/claude.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
+              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI assistants</small></span></li>
+              <li class="tile"><img src="assets/tools/meta.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Llama 2</b><small>Local models</small></span></li>
+              <li class="tile"><img src="assets/tools/flower.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Flower</b><small>Federated learning</small></span></li>
+              <li class="tile"><img src="assets/tools/tensorflow.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>TensorFlow</b><small>Deep learning</small></span></li>
+              <li class="tile"><img src="assets/tools/shap.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SHAP</b><small>Explainable AI, with LIME</small></span></li>
+              <li class="tile"><img src="assets/tools/lightgbm.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>LightGBM</b><small>Boosted trees, with XGBoost</small></span></li>
+              <li class="tile"><img src="assets/tools/azure.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Azure AI Speech</b><small>English and Urdu voice</small></span></li>
+              <li class="tile"><img src="assets/tools/nvidia.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>CUDA</b><small>GPU computing</small></span></li>
+              <li class="tile"><img src="assets/tools/streamlit.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Streamlit</b><small>AI apps and demos</small></span></li>
+              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude Code</b><small>AI-assisted coding</small></span></li>
+            </ul>
+          </div></div>
         </div>
       </div>
     </section>
@@ -217,8 +255,9 @@
         <div class="sec-grid">
           <div class="sec-head">
             <span class="caps">Build 03 · Agent systems</span>
-            <h2>Agentic AI framework</h2>
-            <p>A multi-agent system that tests an application the way a person would: it maps the surface, picks the next test, runs it, and writes the finding. Built during my application security internship at Securiti.ai, a Veeam company.</p>
+            <h2>Pentest agent</h2>
+            <p>A multi-agent system that tests an application the way a person would: it maps the surface, picks the next test, runs it, and writes the finding. The base version works for any organisation and tunes itself to it. I tuned one for security testing during my internship at Securiti.ai, a Veeam company.</p>
+            <div class="demo-links"><a class="btn btn-primary" href="index.html#engine">Watch a simulated run</a></div>
             <div class="case-meta" style="margin-top: 1.25rem;">
               <span class="case-meta-tag">Claude</span>
               <span class="case-meta-tag">Python</span>
@@ -287,7 +326,7 @@
           <div class="sec-head">
             <span class="caps">Build 04 · Inference and systems</span>
             <h2>LLaMA 2 inside an OS kernel</h2>
-            <p>A language model has to fit somewhere. I made LLaMA 2 run inside xv6, a small teaching operating system, to learn what breaks when the model has almost no memory to work with.</p>
+            <p>A language model has to fit somewhere. I made LLaMA 2 run inside xv6, a small teaching operating system, to learn what breaks when the model has almost no memory to work with. I also run other local models on my own hardware.</p>
             <div class="case-meta" style="margin-top: 1.25rem;">
               <span class="case-meta-tag">C</span>
               <span class="case-meta-tag">x86 assembly</span>
@@ -346,8 +385,8 @@
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <h2>Also in the drawer</h2>
-            <p>Smaller AI work, in the same pattern: a narrow problem, a measured result.</p>
+            <h2>Research and smaller builds</h2>
+            <p>A narrow problem and a measured result each time.</p>
           </div>
 
           <div>
@@ -400,6 +439,14 @@
       </div>
     </section>
 
+    <!-- The other half -->
+    <section class="cross">
+      <div class="container">
+        <div><h2>I also break into software</h2><p>Penetration tests for web apps and APIs, with reports your client can read and fixes that hold.</p></div>
+        <p class="cross-links"><a class="btn btn-primary" href="security.html">See the security work</a><a class="btn btn-quiet" href="projects.html?kind=test">Read the case files</a></p>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section class="contact" id="contact">
       <div class="container">
@@ -428,7 +475,7 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Sharique Baig</span>
-      <span>Available for agency partnerships and product builds</span>
+      <span>Available for security testing and AI builds</span>
       <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>

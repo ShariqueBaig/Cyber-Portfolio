@@ -7,8 +7,10 @@
   <meta name="theme-color" content="#eceee7">
   <meta name="color-scheme" content="light">
   <title>For employers | Sharique Baig</title>
-  <meta name="description"
-    content="Sharique Baig: final-year Computer Science student at IBA Karachi, graduating June 2027. Software, AI and security work that employers can open and try.">
+  <meta name="description" content="Final-year Computer Science student at IBA Karachi, looking for graduate and junior roles in security, AI engineering and software.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For employers | Sharique Baig">
+  <meta property="og:description" content="Final-year Computer Science student at IBA Karachi, looking for graduate and junior roles in security, AI engineering and software.">
   <meta name="keywords" content="graduate software engineer, AI engineer, application security, Karachi, Pakistan">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +20,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
 
   <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
@@ -26,40 +29,70 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body>
+<body class="sub">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + AI engineering</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#demos">Live demos</a></li>
-        <li><a href="index.html#engagements">Engagements</a></li>
+        <li><a href="security.html">Security</a></li>
         <li><a href="projects.html">Case files</a></li>
-        <li><a href="ai.html">AI work</a></li>
+        <li><a href="ai.html">AI engineering</a></li>
         <li><a href="index.html#experience">Experience</a></li>
         <li><a href="index.html#process">Process</a></li>
-        <li><a href="index.html#toolbox">Tools</a></li>
+        <li><a href="hire.html" class="active" aria-current="page">For employers</a></li>
         <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
+    <section class="hero hire-hero">
       <div class="container">
-        <h1>For employers</h1>
-        <p>I am a final-year Computer Science student at IBA Karachi, graduating in June 2027. I am looking for graduate, trainee and junior roles in software, AI engineering and security.</p>
-        <div class="hero-actions">
-          <a href="mailto:shariquebaig0@gmail.com?subject=CV%20request" class="btn btn-primary">
-            Ask for my CV
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-          <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="btn btn-quiet">Code on GitHub</a>
-          <a href="https://linkedin.com/in/shariquebaig" target="_blank" rel="noopener" class="btn btn-quiet">LinkedIn</a>
+        <div>
+          <h1>Hire someone who builds it and breaks&nbsp;it.</h1>
+          <p class="hero-lede">I am a final-year Computer Science student at IBA Karachi, graduating in June 2027. I am looking for graduate, trainee and junior roles in security, AI engineering and software.</p>
+          <div class="hero-actions">
+            <a href="mailto:shariquebaig0@gmail.com?subject=CV%20request" class="btn btn-primary">
+              Ask for my CV
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="btn btn-quiet">Code on GitHub</a>
+            <a href="https://linkedin.com/in/shariquebaig" target="_blank" rel="noopener" class="btn btn-quiet">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- The case for each role -->
+        <div class="sheet-wrap">
+          <div class="fit" id="fit">
+            <div class="fit-bar">
+              <span id="fitLabel">Hiring for</span>
+              <div class="seg" role="group" aria-labelledby="fitLabel"><button type="button" data-kind="test" aria-pressed="true">Security</button><button type="button" data-kind="ai" aria-pressed="false">AI</button><button type="button" data-kind="build" aria-pressed="false">Software</button>
+                <div class="seg-on" aria-hidden="true"><span>Security</span><span>AI</span><span>Software</span></div></div>
+            </div>
+            <div class="fit-stack">
+              <div class="fit-panel on" data-kind="test">
+                <h2 class="sheet-title">I find the flaw, prove it, then fix it</h2>
+                <ul><li style="--i:0"><b>47+ findings</b><span>across three security tests, up to critical</span></li><li style="--i:1"><b>Two internships</b><span>Securiti.ai and National CERT Pakistan</span></li><li style="--i:2"><b>Teaching assistant</b><span>for Information Security and Ethics</span></li></ul>
+                <a class="fit-go" href="#work" data-kind="test">See 5 security projects</a>
+              </div>
+              <div class="fit-panel" data-kind="ai">
+                <h2 class="sheet-title">I build AI that can be checked</h2>
+                <ul><li style="--i:0"><b>237 tests</b><span>on agents that need a person’s approval</span></li><li style="--i:1"><b>First-author paper</b><span>accepted at ICICT 2027</span></li><li style="--i:2"><b>English and Urdu</b><span>patient assistant, live to try</span></li></ul>
+                <a class="fit-go" href="#work" data-kind="ai">See 5 AI projects</a>
+              </div>
+              <div class="fit-panel" data-kind="build">
+                <h2 class="sheet-title">I ship products people use</h2>
+                <ul><li style="--i:0"><b>Four clinics</b><span>on one platform, in English and Urdu</span></li><li style="--i:1"><b>A live store</b><span>with stock rules enforced in the database</span></li><li style="--i:2"><b>200+ tests</b><span>must pass before each clinic release</span></li></ul>
+                <a class="fit-go" href="#work" data-kind="build">See 3 software projects</a>
+              </div>
+            </div>
+            <div class="sheet-foot"><span>Graduating June 2027</span><span class="stamp">Open to work</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -68,136 +101,221 @@
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <h2>Work you can open</h2>
-            <p>The demos use invented data and run on free hosting, so the first load can take a minute.</p>
+            <div><h2>My work</h2>
+            <p>Security tests, AI systems and software I have built.</p></div>
+            <div class="seg work-seg" id="workSeg" role="group" aria-label="Show only one kind of work"><button type="button" data-kind="all" aria-pressed="true">All</button><button type="button" data-kind="test" aria-pressed="false">Security</button><button type="button" data-kind="ai" aria-pressed="false">AI</button><button type="button" data-kind="build" aria-pressed="false">Software</button>
+              <div class="seg-on" aria-hidden="true"><span>All</span><span>Security</span><span>AI</span><span>Software</span></div></div>
           </div>
 
           <div>
             <table class="ledger">
               <thead>
-                <tr><th scope="col" class="kind">Type</th><th scope="col">Work</th><th scope="col">What it shows</th></tr>
+                <tr><th scope="col" class="kind">Field</th><th scope="col">Work</th><th scope="col">What it shows</th></tr>
               </thead>
               <tbody>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag build">Build</span></td>
-                  <td><a class="row-a" href="projects.html?tab=case11">HEW clinic platform</a><small>Next.js, TypeScript, PostgreSQL</small></td>
-                  <td>Booking, consultations, lab results, billing and pharmacy for four branches, in English and Urdu. More than 200 automated tests must pass before each deploy.</td>
+                <tr class="row-link" data-kind="test">
+                  <td class="kind"><span class="kindtag">Security</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case1">Enterprise app security test</a><small>Securiti.ai, a Veeam company</small></td>
+                  <td>20+ findings up to critical, from broken access control to full exploit chains with working proofs of concept.<span class="slim row-more"><span>Securiti.ai, a Veeam company</span><a href="projects.html?tab=case1">Read the case file</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag build">Build</span></td>
-                  <td><a class="row-a" href="https://pscbundle.com/" target="_blank" rel="noopener">PSC Bundle</a><small>Next.js, Supabase, Docker</small><span class="try">Open live store ↗</span></td>
-                  <td>An online store with 30-minute stock holds. Stock and role rules are enforced in the database, not only on the page.</td>
+                <tr class="row-link" data-kind="ai">
+                  <td class="kind"><span class="kindtag ai">AI</span></td>
+                  <td><a class="row-a" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">AI agents for market rules</a><small>PSX Control Tower. Python, Streamlit</small><span class="try">Open live demo ↗</span></td>
+                  <td>AI agents draft rule changes and a person approves each one. A change that does not quote its source word for word is dropped.<span class="slim row-more"><span>PSX Control Tower. Python, Streamlit</span><a href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">Open live demo</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag">AI</span></td>
-                  <td><a class="row-a" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">MedAssist</a><small>Node.js, WebRTC, Gemini, Azure</small><span class="try">Open live demo ↗</span></td>
-                  <td>Telemedicine with video calls. An AI chat asks the patient follow-up questions in English or Urdu and writes the doctor a summary.</td>
+                <tr class="row-link" data-kind="build">
+                  <td class="kind"><span class="kindtag build">Software</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case11">Platform for four clinics</a><small>HEW Foundation. Next.js, TypeScript, PostgreSQL</small></td>
+                  <td>Booking, consultations, lab results, billing and pharmacy for four branches, in English and Urdu. More than 200 automated tests must pass before each deploy.<span class="slim row-more"><span>HEW Foundation. Next.js, TypeScript, PostgreSQL</span><a href="projects.html?tab=case11">Read the case file</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag">AI</span></td>
-                  <td><a class="row-a" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">PSX Control Tower</a><small>Python, Streamlit</small><span class="try">Open live demo ↗</span></td>
-                  <td>AI agents draft rule changes and a person approves each one. A change that does not quote its source word for word is dropped.</td>
+                <tr class="row-link" data-kind="test">
+                  <td class="kind"><span class="kindtag">Security</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case4">Student portal security test</a><small>Confidential university client</small></td>
+                  <td>11 findings, 5 critical, including account takeover and a two-factor check that accepted any code.<span class="slim row-more"><span>Confidential university client</span><a href="projects.html?tab=case4">Read the case file</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag">Research</span></td>
-                  <td><a class="row-a" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Disaster drones</a><small>Python, began as a team project</small><span class="try">Open live demo ↗</span></td>
-                  <td>Search strategies compared on 200 unseen maps. Splitting the area raised survivors found from 23% to 72%.</td>
+                <tr class="row-link" data-kind="test ai">
+                  <td class="kind"><span class="kindtag ai">Security + AI</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case7">AI agent that tests software</a><small>Claude, Python</small></td>
+                  <td>A team of AI agents that tests software, tunes itself to the organisation and asks before anything destructive.<span class="slim row-more"><span>Claude, Python</span><a href="projects.html?tab=case7">Read the case file</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag">Research</span></td>
-                  <td><a class="row-a" href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">SecureCode-FL</a><small>Federated learning. First author, accepted at ICICT 2027</small></td>
-                  <td>Finds vulnerable code without collecting anyone's source: 80.00% accuracy, against 86.32% when the data is pooled.</td>
+                <tr class="row-link" data-kind="build">
+                  <td class="kind"><span class="kindtag build">Software</span></td>
+                  <td><a class="row-a" href="https://pscbundle.com/" target="_blank" rel="noopener">Online PlayStation store</a><small>PSC Bundle. Next.js, Supabase, Docker</small><span class="try">Open live store ↗</span></td>
+                  <td>An online store with 30-minute stock holds. Stock and role rules are enforced in the database, not only on the page.<span class="slim row-more"><span>PSC Bundle. Next.js, Supabase, Docker</span><a href="https://pscbundle.com/" target="_blank" rel="noopener">Open live store</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="test">
+                  <td class="kind"><span class="kindtag">Security</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case3">Marketplace security test</a><small>The Watch Bazar. React, Supabase, Django</small></td>
+                  <td>16 findings, 1 critical. I reported them, then fixed them.<span class="slim row-more"><span>The Watch Bazar. React, Supabase, Django</span><a href="projects.html?tab=case3">Read the case file</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="test">
+                  <td class="kind"><span class="kindtag">Security</span></td>
+                  <td><a class="row-a" href="case-studies/medassist.html">Breaking into my own app</a><small>MedAssist, source review and rebuild</small></td>
+                  <td>Anyone could open any patient’s record. I found seven main problems, fixed them and wrote tests to keep them fixed.<span class="slim row-more"><span>MedAssist, source review and rebuild</span><a href="case-studies/medassist.html">Read the case study</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="ai">
+                  <td class="kind"><span class="kindtag ai">AI</span></td>
+                  <td><a class="row-a" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">AI assistant for patients</a><small>MedAssist. Node.js, WebRTC, Gemini, Azure</small><span class="try">Open live demo ↗</span></td>
+                  <td>Telemedicine with video calls. An AI chat asks the patient follow-up questions in English or Urdu and writes the doctor a summary.<span class="slim row-more"><span>MedAssist. Node.js, WebRTC, Gemini, Azure</span><a href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">Open live demo</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="ai">
+                  <td class="kind"><span class="kindtag ai">AI</span></td>
+                  <td><a class="row-a" href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">Finding vulnerable code privately</a><small>SecureCode-FL. First author, accepted at ICICT 2027</small></td>
+                  <td>Finds vulnerable code without collecting anyone's source: 80.00% accuracy, against 86.32% when the data is pooled.<span class="slim row-more"><span>SecureCode-FL. First author, accepted at ICICT 2027</span><a href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">View the code</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="build">
+                  <td class="kind"><span class="kindtag build">Software</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case9">Research scoring with AI</a><small>ImpactAlign. React, Supabase, Gemini</small></td>
+                  <td>Two sites on one database that map research to the UN goals, with unpublished work locked to its owner.<span class="slim row-more"><span>ImpactAlign. React, Supabase, Gemini</span><a href="projects.html?tab=case9">Read the case file</a></span></td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link more-row" data-kind="ai">
+                  <td class="kind"><span class="kindtag ai">AI</span></td>
+                  <td><a class="row-a" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Search drones that share a map</a><small>Disaster drones. Python, began as a team project</small><span class="try">Open live demo ↗</span></td>
+                  <td>Search strategies compared on 200 unseen maps. Splitting the area raised survivors found from 23% to 72%.<span class="slim row-more"><span>Disaster drones. Python, began as a team project</span><a href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Open live demo</a></span></td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
               </tbody>
             </table>
+            <button type="button" class="btn show-all" id="showAll" aria-expanded="false">Show all 12 projects</button>
+            <p class="ledger-note">The live demos use invented data, and the first load can take a minute.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sec" id="checking">
-      <div class="container">
-        <div class="sec-grid">
-          <div class="sec-head">
-            <h2>How I check my work</h2>
-            <p>I write most of my code with Claude Code, and I am responsible for the result. These are three times that checking changed the answer.</p>
-          </div>
-
-          <div>
-            <div class="findings-list">
-              <div class="finding-item">
-                <span class="severity-badge tag">Measure</span>
-                <div class="finding-text">
-                  <h4>The speedup that was not there</h4>
-                  <p>Our course report had calculated an 11x speedup for a drone simulation. I timed it, and extra threads made it slower. I wrote a new version that runs 4x faster on six cores and matches a reference implementation. <a href="https://github.com/ShariqueBaig/Drone-Swarm-Coordination-PDC" target="_blank" rel="noopener">Code and measurements</a>.</p>
-                </div>
-              </div>
-              <div class="finding-item">
-                <span class="severity-badge tag">Test</span>
-                <div class="finding-text">
-                  <h4>Faults that mocked tests missed</h4>
-                  <p>MedAssist passed its automated tests. Talking to the real model then showed three faults: replies in the wrong language, booking offered too early, and failures when the model was overloaded. I fixed all three.</p>
-                </div>
-              </div>
-              <div class="finding-item">
-                <span class="severity-badge tag">Verify</span>
-                <div class="finding-text">
-                  <h4>Answers that drifted from their sources</h4>
-                  <p>In Aura UI, a team project, an LLM lays out search answers from cited sources. In a test of 36 layouts, 14 contained something the sources did not say. Our checker caught all 14.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="container sec-full">
+        <div class="sec-head">
+          <h2>I check the answer, then trust it</h2>
+          <p>Four times that checking changed the result.</p>
+        </div>
+        <div class="chks">
+          <article class="chk">
+            <div class="fig f-req" aria-hidden="true"><code>GET /patients/2</code><div class="ln red"><span>Version 2</span><b>200, record leaked</b></div><div class="ln green"><span>Version 3</span><b>404, refused</b></div></div>
+            <h3>The sign-in that was decoration</h3>
+            <p>I attacked my own telemedicine app. Changing one number opened another patient’s record. I rebuilt it, with 48 automated tests. <a href="case-studies/medassist.html">Read the case study</a>.</p>
+          </article>
+          <article class="chk">
+            <div class="fig f-bars" aria-hidden="true"><div class="bar claim"><span>Our report</span><i style="--w:100%"></i><b>11x</b></div><div class="bar red"><span>Measured</span><i style="--w:7%"></i><b>slower than 1x</b></div><div class="bar real"><span>My rewrite</span><i style="--w:36.4%"></i><b>4x</b></div></div>
+            <h3>The speedup that was not there</h3>
+            <p>Our drone simulation was meant to run 11x faster. I timed it, and it was slower. My new version runs 4x faster on six cores and matches a reference. <a href="https://github.com/ShariqueBaig/Drone-Swarm-Coordination-PDC" target="_blank" rel="noopener">Code and measurements</a>.</p>
+          </article>
+          <article class="chk">
+            <div class="fig f-faults" aria-hidden="true"><div class="ln"><span>Replied in the wrong language</span><em>Fixed</em></div><div class="ln"><span>Offered booking too early</span><em>Fixed</em></div><div class="ln"><span>Failed when the model was busy</span><em>Fixed</em></div></div>
+            <h3>Faults that mocked tests missed</h3>
+            <p>MedAssist passed its automated tests. I then talked to the real model and found three faults. All three are fixed.</p>
+          </article>
+          <article class="chk">
+            <div class="fig f-dots" aria-hidden="true"><div class="dots"><i></i><i></i><i class="bad" style="--i:0"></i><i></i><i></i><i class="bad" style="--i:1"></i><i class="bad" style="--i:2"></i><i></i><i></i><i class="bad" style="--i:3"></i><i></i><i></i><i class="bad" style="--i:4"></i><i></i><i></i><i class="bad" style="--i:5"></i><i></i><i class="bad" style="--i:6"></i><i></i><i></i><i class="bad" style="--i:7"></i><i></i><i class="bad" style="--i:8"></i><i></i><i class="bad" style="--i:9"></i><i></i><i></i><i class="bad" style="--i:10"></i><i></i><i class="bad" style="--i:11"></i><i></i><i></i><i class="bad" style="--i:12"></i><i></i><i></i><i class="bad" style="--i:13"></i></div><div class="dots-key"><b>14 of 36 had drifted</b><span>All 14 caught</span></div></div>
+            <h3>Answers that drifted from their sources</h3>
+            <p>In Aura UI, a team project, an AI lays out search answers from cited sources. Our checker caught every layout that said something its sources did not.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="sec" id="background">
+      <div class="container sec-full">
+        <div class="sec-head">
+          <h2>Building since before university</h2>
+          <p>Some of what I have done in each field. <b class="job-key">Filled squares</b> are jobs, and circles are projects, study and awards.</p>
+        </div>
+          <div class="seg track-seg" id="trackSeg" role="group" aria-label="Choose a field"><button type="button" data-kind="test" aria-pressed="true">Security</button><button type="button" data-kind="ai" aria-pressed="false">AI</button><button type="button" data-kind="build" aria-pressed="false">Software</button>
+            <div class="seg-on" aria-hidden="true"><span>Security</span><span>AI</span><span>Software</span></div></div>
+        <!-- To add something: copy one li, keep newest first, and number --i from 0. class="job" marks a job. -->
+        <div class="tracks" id="tracks">
+          <div class="track on" data-kind="test" style="--c:0">
+            <h3>Security</h3>
+            <ol>
+              <li class="job" style="--i:0"><h4><a href="projects.html?tab=case3">Independent Security Consultant</a></h4><p>The Watch Bazar and a confidential client</p><time>Jan 2025 to present</time></li>
+              <li style="--i:1"><h4>Cyber range challenge</h4><p>“The Cloud Bill Yo-Yo”, for National CERT</p><time>Dec 2026</time></li>
+              <li class="job" style="--i:2"><h4><a href="projects.html?tab=case6">Governance, Risk and Compliance Intern</a></h4><p>National CERT Pakistan</p><time>Jul to Aug 2026</time></li>
+              <li class="job" style="--i:3"><h4><a href="projects.html?tab=case1">Application Security Intern</a></h4><p>Securiti.ai, a Veeam company</p><time>Jun to Jul 2026</time></li>
+              <li class="job" style="--i:4"><h4>Teaching Assistant, Information Security</h4><p>IBA Karachi</p><time>Spring 2026</time></li>
+              <li style="--i:5"><h4>Google Cybersecurity Certificate</h4><p>Nine courses</p><time>Jan 2026</time></li>
+            </ol>
+          </div>
+          <div class="track" data-kind="ai" style="--c:1">
+            <h3>AI</h3>
+            <ol>
+              <li style="--i:0"><h4><a href="projects.html?tab=case12">PSX Control Tower</a></h4><p>Agents that need a person’s approval</p><time>Dec 2026</time></li>
+              <li style="--i:1"><h4><a href="https://shariquebaig.github.io/xai-credit-surrogate/" target="_blank" rel="noopener">Credit model explained</a></h4><p>4,441 trees summed up in six lines</p><time>Nov 2026</time></li>
+              <li style="--i:2"><h4><a href="projects.html?tab=case2">MedAssist</a></h4><p>Patient assistant in English and Urdu</p><time>Since Jan 2026</time></li>
+              <li style="--i:3"><h4><a href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">SecureCode-FL</a></h4><p>First-author paper, accepted at ICICT 2027</p><time>Since Dec 2025</time></li>
+              <li class="job" style="--i:4"><h4>Machine Learning Intern</h4><p>TechHorizon Technologies</p><time>Jun to Jul 2025</time></li>
+              <li style="--i:5"><h4>Volume control with finger gestures</h4><p>A camera and a YOLO model</p><time>Before IBA</time></li>
+            </ol>
+          </div>
+          <div class="track" data-kind="build" style="--c:2">
+            <h3>Software</h3>
+            <ol>
+              <li class="job" style="--i:0"><h4><a href="projects.html?tab=case11">Full-Stack Developer</a></h4><p>HEW Foundation, freelance</p><time>Sep 2026 to present</time></li>
+              <li class="job" style="--i:1"><h4><a href="projects.html?tab=case10">Full-Stack Developer</a></h4><p>PSC Bundle, freelance</p><time>Oct 2026</time></li>
+              <li class="job" style="--i:2"><h4><a href="projects.html?tab=case9">Full-Stack Developer</a></h4><p>ImpactAlign, security focused</p><time>Aug 2026</time></li>
+              <li style="--i:3"><h4>Line-following robot</h4><p>1st place, National Engineering Robotics Contest</p><time>Jun 2026</time></li>
+              <li style="--i:4"><h4><a href="https://github.com/ShariqueBaig/Chess" target="_blank" rel="noopener">Chess, Minesweeper, Game of Life</a></h4><p>First-year projects in C++</p><time>Feb to Aug 2024</time></li>
+              <li style="--i:5"><h4><a href="https://github.com/ShariqueBaig/Mart-webpage" target="_blank" rel="noopener">First websites</a></h4><p>HTML and CSS, before university</p><time>Mar 2023</time></li>
+            </ol>
+          </div>
+        </div>
+        <dl class="along">
+          <div><dt>BS Computer Science, IBA Karachi</dt><dd>CGPA 3.84/4.00, Dean’s List. 2023 to June 2027</dd></div>
+          <div><dt>Teaching Assistant, IBA Karachi</dt><dd>300+ students, several courses. Sep 2024 to present</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="recognition">
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <h2>Background</h2>
-            <p>Work, teaching and study.</p>
+            <h2>Certificates and awards</h2>
+            <p>I can share any of these on request.</p>
           </div>
-
-          <div>
-            <div class="xp-row">
-              <div class="xp-when">Sep 2026 to present</div>
-              <div class="xp-role"><h3>Full-Stack Developer</h3><span class="org">HEW Foundation, freelance</span></div>
-              <div class="xp-meta"><span class="kindtag build">Build</span><a class="xp-link" href="projects.html?tab=case11">Case file →</a></div>
-            </div>
-            <div class="xp-row">
-              <div class="xp-when">Oct 2026</div>
-              <div class="xp-role"><h3>Full-Stack Developer</h3><span class="org">PSC Bundle, freelance</span></div>
-              <div class="xp-meta"><span class="kindtag build">Build</span><a class="xp-link" href="projects.html?tab=case10">Case file →</a></div>
-            </div>
-            <div class="xp-row">
-              <div class="xp-when">Jul to Aug 2026</div>
-              <div class="xp-role"><h3>Governance, Risk and Compliance Intern</h3><span class="org">National CERT Pakistan</span></div>
-              <div class="xp-meta"><span class="kindtag">GRC</span><a class="xp-link" href="projects.html?tab=case6">Case file →</a></div>
-            </div>
-            <div class="xp-row">
-              <div class="xp-when">Jun to Jul 2026</div>
-              <div class="xp-role"><h3>Application Security Intern</h3><span class="org">Securiti.ai (a Veeam company)</span></div>
-              <div class="xp-meta"><span class="kindtag">Test</span><a class="xp-link" href="projects.html?tab=case1">Case file →</a></div>
-            </div>
-            <div class="xp-row">
-              <div class="xp-when">Sep 2024 to present</div>
-              <div class="xp-role"><h3>Teaching Assistant</h3><span class="org">IBA Karachi, 300+ students</span></div>
-              <div class="xp-meta"><span class="kindtag">Teach</span></div>
-            </div>
-            <div class="xp-row">
-              <div class="xp-when">2023 to 2027</div>
-              <div class="xp-role"><h3>BS Computer Science</h3><span class="org">IBA Karachi, CGPA 3.84/4.00, Dean's List</span></div>
-              <div class="xp-meta"><span class="kindtag">Study</span></div>
-            </div>
-            <p class="ledger-note">Also: 1st place in the university category of Ready to Race, National Engineering Robotics Contest 2026. NVIDIA certificate in accelerated computing with CUDA Python. Author of a security challenge on National CERT Pakistan's cyber range.</p>
+          <div class="creds">
+          <div class="cred">
+            <span class="caps">Dec 2026</span>
+            <div><h3>Cyber range challenge for National CERT Pakistan</h3><p>I wrote “The Cloud Bill Yo-Yo”, about attacks that run up a cloud bill, for its CTF Square range. Certificate of appreciation.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">In progress</span>
+            <div><h3>ISC2 Certified in Cybersecurity (CC)</h3><p>Official ISC2 course and final assessment completed in January 2026.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">Jan 2026</span>
+            <div><h3>Google Cybersecurity Professional Certificate</h3><p>Nine courses: Linux, SQL, Python, SIEM, intrusion detection and incident response. <a href="https://coursera.org/verify/professional-cert/HH55AS4L4L5Z" target="_blank" rel="noopener">Verify it</a></p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">Dec 2025</span>
+            <div><h3>Cybersecurity Teaching Assistant, STEMx school</h3><p>A maths and computer science school held at IBA Karachi with the Pakistan Innovation Foundation, December 2025 to January 2026.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">May 2026</span>
+            <div><h3>NVIDIA Certificate of Competency</h3><p>Fundamentals of Accelerated Computing with CUDA Python.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">Sep 2025</span>
+            <div><h3>Google Data Analytics Professional Certificate</h3><p>Cleaning, analysing and presenting data with SQL, R and Tableau. <a href="https://coursera.org/verify/professional-cert/V0I3AL478W0L" target="_blank" rel="noopener">Verify it</a></p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">Jun 2026</span>
+            <div><h3>1st place, National Engineering Robotics Contest</h3><p>University category of Ready to Race, with team SS Batallion, at NUST.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">Nov 2025</span>
+            <div><h3>Runner-up, RoboFest 2.0</h3><p>Advanced line-following robot, with team SS Batallion, at Salim Habib University.</p></div>
+          </div>
           </div>
         </div>
       </div>
@@ -223,11 +341,13 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Sharique Baig</span>
-      <span>Open to graduate and junior roles</span>
+      <span>Available for security testing and AI builds</span>
+      <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/hire.js"></script>
 </body>
 
 </html>

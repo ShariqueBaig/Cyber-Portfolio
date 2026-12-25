@@ -8,6 +8,9 @@
   <meta name="color-scheme" content="light">
   <title>I broke into my own telemedicine app, then rebuilt it | Sharique Baig</title>
   <meta name="description" content="A self-audit of a telemedicine demo: anyone could read any patient record. What was wrong, how it was fixed, and the tests that prove it.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I broke into my own telemedicine app, then rebuilt it | Sharique Baig">
+  <meta property="og:description" content="A self-audit of a telemedicine demo: anyone could read any patient record. What was wrong, how it was fixed, and the tests that prove it.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +19,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/case.css">
 
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon_io/apple-touch-icon.png">
@@ -25,23 +29,22 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body>
+<body class="sub">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="navbar">
     <div class="container">
-      <a href="../index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+      <a href="../index.html" class="brand"><b>Sharique Baig</b><span>Security testing + AI engineering</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html#demos">Live demos</a></li>
-        <li><a href="../index.html#engagements">Engagements</a></li>
+        <li><a href="../security.html">Security</a></li>
         <li><a href="../projects.html">Case files</a></li>
-        <li><a href="../ai.html">AI work</a></li>
+        <li><a href="../ai.html">AI engineering</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
         <li><a href="../index.html#process">Process</a></li>
-        <li><a href="../index.html#toolbox">Tools</a></li>
+        <li><a href="../hire.html">For employers</a></li>
         <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
       </ul>
     </div>
@@ -55,7 +58,7 @@
     <dl><dt>Target</dt><dd>My own code. A demo with sample records, never used by real patients</dd>
       <dt>Method</dt><dd>Source review, then a rebuild with a test for each main flaw</dd>
       <dt>Result</dt><dd>Seven main problems fixed in version 3, which is live</dd>
-      <dt>Check it</dt><dd><a href="https://medassist-sharique.azurewebsites.net">Live demo</a>, <a href="https://github.com/ShariqueBaig/medassist">source and tests</a></dd></dl>
+      <dt>Check it</dt><dd><a href="https://medassist-sharique.azurewebsites.net">Live demo</a>, <a href="https://github.com/ShariqueBaig/medassist">source and tests</a>, <a href="../index.html#both">see both sides of it</a></dd></dl>
 
     <h2>The main flaw: the server never asked who you were</h2>
     <p>Signing in checked the password, then saved the user in the browser. The server kept no session, so every other route answered anyone. Changing the number in the address was enough to read another patient's history:</p>
@@ -94,13 +97,14 @@ db.get(&#x27;SELECT * FROM appointments WHERE id = ? AND doctor_id = ?&#x27;, [i
 
     <h2>What I took from it</h2>
     <p>Hiding a button is not access control. I now test the API directly before I look at a single page.</p>
+    <p class="study-next"><a href="../projects.html">All case files</a><a href="../security.html">Security testing</a><a href="../ai.html">AI engineering</a></p>
   </article>
   </main>
 
   <footer class="footer">
     <div class="container">
       <span>© 2026 Sharique Baig</span>
-      <span>Available for agency partnerships and product builds</span>
+      <span>Available for security testing and AI builds</span>
       <a href="../hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>

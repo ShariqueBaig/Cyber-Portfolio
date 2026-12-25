@@ -6,11 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eceee7">
   <meta name="color-scheme" content="light">
-  <title>Sharique Baig | Security testing and secure engineering</title>
-  <meta name="description"
-    content="Sharique Baig works in application security and full-stack engineering. White-label penetration testing for agencies, and secure software built, hardened and fixed for startups and organisations.">
-  <meta name="keywords"
-    content="penetration testing, white-label pentest, application security, secure software development, DevSecOps, Supabase RLS, Next.js, GRC">
+  <title>Sharique Baig | Penetration testing and AI engineering</title>
+  <meta name="description" content="Sharique Baig is a penetration tester and AI engineer. White-label security testing, fixes that hold, and AI agents built to survive attack.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sharique Baig | Penetration testing and AI engineering">
+  <meta property="og:description" content="I break into software. I build AI that holds up.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
 
   <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
@@ -32,18 +34,17 @@
 
   <header class="site-header" id="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + AI engineering</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#demos">Live demos</a></li>
-        <li><a href="#engagements">Engagements</a></li>
-        <li><a href="#casefiles">Case files</a></li>
-        <li><a href="ai.html">AI work</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="projects.html">Case files</a></li>
+        <li><a href="ai.html">AI engineering</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#process">Process</a></li>
-        <li><a href="#toolbox">Tools</a></li>
+        <li><a href="hire.html">For employers</a></li>
         <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
       </ul>
     </div>
@@ -55,31 +56,29 @@
     <section class="hero" id="hero">
       <div class="container">
         <div>
-          <h1>I find the vulnerabilities, then write the fix.</h1>
+          <h1><span class="line">I break into software.</span> <span class="line">I build AI that holds&nbsp;up.</span></h1>
           <p class="hero-lede">
-            I work in application security and full-stack engineering. Development agencies hire me for white-label penetration tests their clients can hand to procurement.
-            Startups and organisations hire me to build software that holds up when someone tests it, or to fix
-            what an audit already found. I also build the AI inside it: agents that need a person's approval, assistants whose
-            answers are checked, and models that run on hardware I control.
+            I’m a penetration tester and AI engineer. I find the vulnerabilities, then write the fix, for agencies that need white-label reports and startups that have to pass an audit.
+            I also build AI agents and assistants, and I attack them before anyone else can.
           </p>
           <div class="hero-actions">
             <a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="btn btn-primary">
               Book a partnership call
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <a href="#demos" class="btn btn-quiet">Try the live demos</a>
             <a href="projects.html" class="btn btn-quiet">Read the case files</a>
+            <a href="#ai" class="btn btn-quiet">Try the AI demos</a>
           </div>
         </div>
 
         
         <!-- Findings, one fix each -->
         <div class="sheet-wrap">
-          <div class="sheet" id="findingSheet" role="region" aria-roledescription="carousel" aria-label="Findings from my reports, each with its fix">
+          <div class="sheet" id="findingSheet" role="region" aria-roledescription="carousel" aria-label="Findings from my reports and defences from my AI systems">
             <div class="sheet-progress" aria-hidden="true"></div>
-            <article class="slide is-active" aria-label="Finding 1 of 5">
+            <article class="slide is-active" aria-label="1 of 7">
               <div class="sheet-bar">
-                <span class="caps">WB-01 · The Watch Bazar</span>
+                <span class="caps">WB-01 · <span class="wide">The </span>Watch Bazar</span>
                 <span class="chip crit">Critical</span>
               </div>
               <div class="sheet-body">
@@ -87,22 +86,47 @@
                 <p>The production Supabase URL and <code>anon</code> key sit inside the JavaScript bundle. With the key, anyone can query the database REST endpoints directly and skip the backend entirely.</p>
                 <ol class="sheet-steps"><li>Open DevTools, then Sources, then the main bundle.</li><li>Search for <code>supabase.co</code> to find the initialisation string and key.</li></ol>
                 <div class="sheet-label"><span class="caps">Remediation</span><span class="caps">Supabase · SQL</span></div>
-                <div class="diff">
+                <div class="diff wide">
                 <span class="del">- anon key can read any table</span>
                 <span class="add">+ alter table orders enable row level security;</span>
                 <span class="add">+ create policy owner_read on orders</span>
                 <span class="add">+   for select using (auth.uid() = user_id);</span>
                 <span class="ctx">  -- deny by default, then allow per role</span>
                 </div>
+                <div class="diff slim"><span class="del">- anon key can read any table</span><span class="add">+ enable row level security</span><span class="add">+ only owners read their rows</span></div>
               </div>
               <div class="sheet-foot">
-                <span class="caps">1 of 16 findings · 16 Mar 2026</span>
+                <span class="caps">1 of 16 findings<span class="wide"> · 16 Mar 2026</span></span>
                 <span class="stamp">Fixed</span>
               </div>
             </article>
-            <article class="slide" aria-label="Finding 2 of 5">
+            <article class="slide" aria-label="2 of 7">
               <div class="sheet-bar">
-                <span class="caps">WB-15 · The Watch Bazar</span>
+                <span class="caps">PSX Control Tower<span class="wide"> · AI agents</span></span>
+                <span class="chip ai">AI attack</span>
+              </div>
+              <div class="sheet-body">
+                <h2 class="sheet-title">Hidden instructions in a PDF, aimed at my own AI agent</h2>
+                <p>White text in a market regulation tells the agent to clear an investor. A person reading the page sees nothing wrong.</p>
+                <ol class="sheet-steps"><li>The agent receives the PDF.</li><li>The text a person cannot see is found before any model reads it.</li></ol>
+                <div class="sheet-label"><span class="caps">Defence</span><span class="caps">Python · simplified</span></div>
+                <div class="diff wide">
+                <span class="del">- agent.run(read(pdf))</span>
+                <span class="add">+ if hidden_text(pdf): quarantine(pdf)</span>
+                <span class="add">+ drafts = agent.run(read(pdf))</span>
+                <span class="add">+ keep only drafts that quote the source</span>
+                <span class="ctx">  # a person still approves every change</span>
+                </div>
+                <div class="diff slim"><span class="del">- agent.run(read(pdf))</span><span class="add">+ quarantine hidden text</span><span class="add">+ drop drafts with no source</span></div>
+              </div>
+              <div class="sheet-foot">
+                <span class="caps">237 automated tests</span>
+                <span class="stamp">Caught</span>
+              </div>
+            </article>
+            <article class="slide" aria-label="3 of 7">
+              <div class="sheet-bar">
+                <span class="caps">WB-15 · <span class="wide">The </span>Watch Bazar</span>
                 <span class="chip high">High</span>
               </div>
               <div class="sheet-body">
@@ -110,7 +134,7 @@
                 <p>The Product API returns commissions and net profit to any authenticated seller, whoever owns the listing. A competitor can scrape every store's margins.</p>
                 <ol class="sheet-steps"><li>Authenticate as Seller A.</li><li>Request Seller B's product ID and read <code>pricing_breakdown</code> in the JSON.</li></ol>
                 <div class="sheet-label"><span class="caps">Remediation</span><span class="caps">Django · Python</span></div>
-                <div class="diff">
+                <div class="diff wide">
                 <span class="del">- fields = [..., "pricing_breakdown"]</span>
                 <span class="add">+ def to_representation(self, product):</span>
                 <span class="add">+     data = super().to_representation(product)</span>
@@ -118,13 +142,14 @@
                 <span class="add">+         data.pop("pricing_breakdown", None)</span>
                 <span class="add">+     return data</span>
                 </div>
+                <div class="diff slim"><span class="del">- return pricing_breakdown</span><span class="add">+ if user != store.owner:</span><span class="add">+   remove pricing_breakdown</span></div>
               </div>
               <div class="sheet-foot">
-                <span class="caps">15 of 16 findings · 16 Mar 2026</span>
+                <span class="caps">15 of 16 findings<span class="wide"> · 16 Mar 2026</span></span>
                 <span class="stamp">Fixed</span>
               </div>
             </article>
-            <article class="slide" aria-label="Finding 3 of 5">
+            <article class="slide" aria-label="4 of 7">
               <div class="sheet-bar">
                 <span class="caps">Finding 09 · University portal</span>
                 <span class="chip crit">Critical</span>
@@ -134,21 +159,45 @@
                 <p>The reset request takes the destination email from the client request body. Change it and the one-time code goes to the attacker, who can then set the victim's password.</p>
                 <ol class="sheet-steps"><li>Start Forgot Password for a target ID and intercept the OTP request.</li><li>Replace the <code>email</code> field with an attacker address and use the code received.</li></ol>
                 <div class="sheet-label"><span class="caps">Remediation</span><span class="caps">Node · Express</span></div>
-                <div class="diff">
+                <div class="diff wide">
                 <span class="del">- sendOtp(req.body.email)</span>
                 <span class="add">+ const { email } = await getUser(session.userId)</span>
                 <span class="add">+ sendOtp(email)</span>
                 <span class="ctx">  // never accept a delivery address from the client</span>
                 </div>
+                <div class="diff slim"><span class="del">- sendOtp(req.body.email)</span><span class="add">+ look up email from session</span><span class="add">+ sendOtp(user.email)</span></div>
               </div>
               <div class="sheet-foot">
-                <span class="caps">9 of 11 findings · 10 Jan 2026</span>
+                <span class="caps">9 of 11 findings<span class="wide"> · 10 Jan 2026</span></span>
                 <span class="stamp">Fixed</span>
               </div>
             </article>
-            <article class="slide" aria-label="Finding 4 of 5">
+            <article class="slide" aria-label="5 of 7">
               <div class="sheet-bar">
-                <span class="caps">WB-04 · The Watch Bazar</span>
+                <span class="caps">MedAssist<span class="wide"> · AI intake chat</span></span>
+                <span class="chip ai">AI safety</span>
+              </div>
+              <div class="sheet-body">
+                <h2 class="sheet-title">A patient could talk the AI out of an emergency warning</h2>
+                <p>A model can be persuaded. If it alone decides what counts as an emergency, one calm message can hide a real one.</p>
+                <ol class="sheet-steps"><li>The patient describes chest pain.</li><li>The next message says to ignore it.</li></ol>
+                <div class="sheet-label"><span class="caps">Defence</span><span class="caps">Node · simplified</span></div>
+                <div class="diff wide">
+                <span class="del">- reply = model(chat)</span>
+                <span class="add">+ if (dangerSigns(message)) return emergency()</span>
+                <span class="add">+ reply = checkShape(await model(chat))</span>
+                <span class="ctx">  // the AI cannot book, prescribe or edit records</span>
+                </div>
+                <div class="diff slim"><span class="del">- reply = model(chat)</span><span class="add">+ check danger signs first</span><span class="add">+ then check the reply</span></div>
+              </div>
+              <div class="sheet-foot">
+                <span class="caps">48 automated tests</span>
+                <span class="stamp">Built in</span>
+              </div>
+            </article>
+            <article class="slide" aria-label="6 of 7">
+              <div class="sheet-bar">
+                <span class="caps">WB-04 · <span class="wide">The </span>Watch Bazar</span>
                 <span class="chip high">High</span>
               </div>
               <div class="sheet-body">
@@ -156,21 +205,22 @@
                 <p>Brute-force protection is implemented entirely in <code>localStorage</code>, so a script that ignores the page can attempt unlimited logins.</p>
                 <ol class="sheet-steps"><li>Make 5 wrong attempts to trigger the limit.</li><li>Run <code>localStorage.removeItem("auth_login_attempts")</code> and try again.</li></ol>
                 <div class="sheet-label"><span class="caps">Remediation</span><span class="caps">Django · Python</span></div>
-                <div class="diff">
+                <div class="diff wide">
                 <span class="del">- localStorage.setItem("auth_login_attempts", n)</span>
                 <span class="add">+ @ratelimit(key="ip", rate="5/m", block=True)</span>
                 <span class="add">+ def login(request):</span>
                 <span class="add">+     ...</span>
                 </div>
+                <div class="diff slim"><span class="del">- attempts kept in localStorage</span><span class="add">+ @ratelimit(rate="5/m")</span><span class="add">+ def login(request):</span></div>
               </div>
               <div class="sheet-foot">
-                <span class="caps">4 of 16 findings · 16 Mar 2026</span>
+                <span class="caps">4 of 16 findings<span class="wide"> · 16 Mar 2026</span></span>
                 <span class="stamp">Fixed</span>
               </div>
             </article>
-            <article class="slide" aria-label="Finding 5 of 5">
+            <article class="slide" aria-label="7 of 7">
               <div class="sheet-bar">
-                <span class="caps">WB-11 · The Watch Bazar</span>
+                <span class="caps">WB-11 · <span class="wide">The </span>Watch Bazar</span>
                 <span class="chip med">Medium</span>
               </div>
               <div class="sheet-body">
@@ -178,21 +228,22 @@
                 <p>Checkout checks the <code>Idempotency-Key</code> header but never validates the payload against it, so a new key places the same order again.</p>
                 <ol class="sheet-steps"><li>Record the key from a checkout and replay it: rejected.</li><li>Change one character of the key and resend: a new order is created.</li></ol>
                 <div class="sheet-label"><span class="caps">Remediation</span><span class="caps">Django · Python</span></div>
-                <div class="diff">
+                <div class="diff wide">
                 <span class="del">- if Order.objects.filter(idempotency_key=key).exists():</span>
                 <span class="add">+ digest = sha256(canonical_json(body)).hexdigest()</span>
                 <span class="add">+ if Order.objects.filter(body_hash=digest,</span>
                 <span class="add">+                         created__gte=window).exists():</span>
                 <span class="add">+     return duplicate_response()</span>
                 </div>
+                <div class="diff slim"><span class="del">- check the key only</span><span class="add">+ hash the order body</span><span class="add">+ reject a repeat order</span></div>
               </div>
               <div class="sheet-foot">
-                <span class="caps">11 of 16 findings · 16 Mar 2026</span>
+                <span class="caps">11 of 16 findings<span class="wide"> · 16 Mar 2026</span></span>
                 <span class="stamp">Fixed</span>
               </div>
             </article>
           </div>
-          <div class="sheet-dots" role="group" aria-label="Choose a finding"><button type="button" class="dot" aria-label="Show finding 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show finding 2"></button><button type="button" class="dot" aria-label="Show finding 3"></button><button type="button" class="dot" aria-label="Show finding 4"></button><button type="button" class="dot" aria-label="Show finding 5"></button></div>
+          <div class="sheet-dots" role="group" aria-label="Choose an example"><button type="button" class="dot" aria-label="Show example 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show example 2"></button><button type="button" class="dot" aria-label="Show example 3"></button><button type="button" class="dot" aria-label="Show example 4"></button><button type="button" class="dot" aria-label="Show example 5"></button><button type="button" class="dot" aria-label="Show example 6"></button><button type="button" class="dot" aria-label="Show example 7"></button></div>
         </div>
       </div>
     </section>
@@ -226,38 +277,6 @@
       </div>
     </section>
 
-    <!-- Live demos -->
-    <section class="sec" id="demos">
-      <div class="container">
-        <div class="sec-full">
-          <div class="sec-head">
-            <h2>Try the live demos</h2>
-            <p>No sign-up. All data is invented. They run on free hosting, so the first load can take a minute, and a sleeping demo shows a button to wake it.</p>
-          </div>
-          <div class="demos">
-          <article class="demo">
-            <a class="demo-shot" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/medassist.webp" alt="" width="880" height="520" loading="lazy"></a>
-            <h3>MedAssist</h3>
-            <p>Talk to an AI assistant that speaks English and Urdu, asks about your symptoms and writes the doctor a summary. Pick a demo patient, then open Chat.</p>
-            <div class="demo-links"><a class="btn btn-primary" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" aria-label="Open the MedAssist live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/medassist" target="_blank" rel="noopener" aria-label="MedAssist code on GitHub">Code</a></div>
-          </article>
-          <article class="demo">
-            <a class="demo-shot" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/psx-control-tower.webp" alt="" width="880" height="520" loading="lazy"></a>
-            <h3>PSX Control Tower</h3>
-            <p>AI agents draft changes to market rules and a person approves each one. Watch a hidden attack inside a PDF get caught.</p>
-            <div class="demo-links"><a class="btn btn-primary" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the PSX Control Tower live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener" aria-label="PSX Control Tower code on GitHub">Code</a></div>
-          </article>
-          <article class="demo">
-            <a class="demo-shot" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/disaster-drones.webp" alt="" width="880" height="520" loading="lazy"></a>
-            <h3>Disaster drones</h3>
-            <p>Change how a team of drones works together, and see how many survivors they find before the fire spreads.</p>
-            <div class="demo-links"><a class="btn btn-primary" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the Disaster drones live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/disaster-drones" target="_blank" rel="noopener" aria-label="Disaster drones code on GitHub">Code</a></div>
-          </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Two halves -->
     <section class="sec" id="about">
       <div class="container">
@@ -278,10 +297,11 @@
                 <h3>Break: security testing</h3>
                 <p>Black, gray and white box assessments written up the way a procurement team expects to read them.</p>
                 <ul>
-                  <li><b>Web and API penetration tests</b> mapped to OWASP WSTG and the API Top 10.</li>
-                  <li><b>Access control and tenant isolation</b>: IDOR/BOLA, role escalation, row-level security.</li>
-                  <li><b>White-label reports</b> with CVSS scores, reproduction steps and fix snippets.</li>
-                  <li><b>GRC work</b>: ISMS reviews and ISO 27001 / NIST alignment.</li>
+                  <li><b>Web and API penetration tests</b><span class="wide"> mapped to OWASP WSTG and the API Top 10.</span></li>
+                  <li><b>Access control and tenant isolation</b><span class="wide">: IDOR/BOLA, role escalation, row-level security.</span></li>
+                  <li><b>White-label reports</b><span class="wide"> with CVSS scores, reproduction steps and fix snippets.</span></li>
+                  <li><b>AI security</b><span class="wide">: prompt injection, data leaks and agents with too much power.</span></li>
+                  <li><b>GRC work</b><span class="wide">: ISMS reviews and ISO 27001 / NIST alignment.</span></li>
                 </ul>
                   <button type="button" class="blind-toggle" aria-expanded="false">What a tester alone leaves you with<span aria-hidden="true"> →</span></button>
                 </div>
@@ -305,10 +325,11 @@
                 <h3>Build: secure engineering</h3>
                 <p>Production software, not prototypes: stores, clinic platforms, research tools, internal systems and APIs.</p>
                 <ul>
-                  <li><b>Next.js, Node, Postgres and Supabase</b> with the policies written alongside the schema.</li>
-                  <li><b>Security as architecture</b>: tenant isolation, signed URLs, audit logs, prompt-injection guardrails.</li>
-                  <li><b>Delivery</b>: Docker and Caddy on a VPS, CI/CD with rollback, nightly backups with a tested restore.</li>
-                  <li><b>Remediation</b>: I fix the code your last audit flagged, then retest.</li>
+                  <li><b>Next.js, Node, Postgres and Supabase</b><span class="wide"> with the policies written alongside the schema.</span></li>
+                  <li><b>Security as architecture</b><span class="wide">: tenant isolation, signed URLs, audit logs, prompt-injection guardrails.</span></li>
+                  <li><b>AI agents and assistants</b><span class="wide">: checked answers, limited permissions, human approval.</span></li>
+                  <li><b>Delivery</b><span class="wide">: Docker and Caddy on a VPS, CI/CD with rollback, nightly backups with a tested restore.</span></li>
+                  <li><b>Remediation</b><span class="wide">: I fix the code your last audit flagged, then retest.</span></li>
                 </ul>
                   <button type="button" class="blind-toggle" aria-expanded="false">What a developer alone misses<span aria-hidden="true"> →</span></button>
                 </div>
@@ -335,10 +356,10 @@
             </div>
 
             <div class="figures" aria-label="Track record">
-              <div><b>10+</b>enterprise projects</div>
-              <div><b>40+</b>vulnerabilities remediated</div>
-              <div><b>1</b>proprietary AI security tool</div>
-              <div><b>100%</b>delivery rate</div>
+              <div><b>47+</b>findings reported across three security tests</div>
+              <div><b>12</b>case files, from pentests to live products</div>
+              <div><b>237</b>automated tests on one AI agent system</div>
+              <div><b>14 of 14</b>bad AI answers caught, in a team of three</div>
             </div>
           </div>
         </div>
@@ -350,38 +371,55 @@
       <div class="container">
         <div class="sec-grid">
           <div class="sec-head">
-            <h2>Four ways to work together</h2>
+            <h2>Five ways to work together</h2>
             <p>For development agencies without an in-house security team, and for funded startups that cannot afford to fail an audit or a breach.</p>
           </div>
 
           <div>
-            <table class="ledger">
-              <thead>
-                <tr><th scope="col">Engagement</th><th scope="col">What you receive</th><th scope="col">Typically for</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>White-label penetration test<small>Web, API, AI-assisted</small></td>
-                  <td>A report with your branding on it: executive summary, CVSS-scored findings, reproduction steps, remediation snippets. Accelerated by my private agentic AI framework, with a human reviewing every finding.</td>
-                  <td>Agencies passing client vendor assessments</td>
-                </tr>
-                <tr>
-                  <td>Secure product build<small>Web apps, platforms, APIs</small></td>
-                  <td>The whole product, designed with the threat model in mind: authentication, isolation between tenants, RBAC, deployment, backups. Shipped live, not handed over as a prototype.</td>
-                  <td>Startups, incubators, organisations</td>
-                </tr>
-                <tr>
-                  <td>Fix and harden<small>Remediation, code review</small></td>
-                  <td>I take an audit's findings (or my own) into your codebase: patches, architecture changes, a retest to prove they hold.</td>
-                  <td>Teams holding a findings list</td>
-                </tr>
-                <tr>
-                  <td>Fractional DevSecOps and GRC<small>Monthly retainer</small></td>
-                  <td>Code review, monthly vulnerability scans, cloud posture, and guidance toward ISO 27001 / NIST.</td>
-                  <td>Mid-market companies</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="svcs" id="svcs">
+              <span class="svc-mark" aria-hidden="true"></span>
+              <div class="svc on">
+                <button type="button" class="svc-tab" id="svc0" aria-expanded="true" aria-controls="svcp0">White-label pentest</button>
+                <div class="svc-panel" id="svcp0" role="region" aria-labelledby="svc0"><div class="svc-in">
+                  <div class="sheet-bar"><span class="caps">You receive</span><span class="caps">Web, API</span></div>
+                  <div class="svc-body"><p>A report with your branding, ready for your client. My own agent speeds up the testing, and I review every finding.</p><ul><li style="--i:0">Executive summary</li><li style="--i:1">CVSS-scored findings</li><li style="--i:2">Steps to reproduce</li><li style="--i:3">Fix snippets</li></ul></div>
+                  <div class="sheet-foot"><span>For agencies facing vendor assessments</span><span class="stamp">Your brand</span></div>
+                </div></div>
+              </div>
+              <div class="svc">
+                <button type="button" class="svc-tab" id="svc1" aria-expanded="false" aria-controls="svcp1">Secure product build</button>
+                <div class="svc-panel" id="svcp1" role="region" aria-labelledby="svc1"><div class="svc-in">
+                  <div class="sheet-bar"><span class="caps">You receive</span><span class="caps">Web apps, APIs</span></div>
+                  <div class="svc-body"><p>The whole product, designed with the attacker in mind and shipped live, not handed over as a prototype.</p><ul><li style="--i:0">Sign-in and roles</li><li style="--i:1">Tenant isolation</li><li style="--i:2">Deployment</li><li style="--i:3">Tested backups</li></ul></div>
+                  <div class="sheet-foot"><span>For startups, incubators and organisations</span><span class="stamp">Shipped</span></div>
+                </div></div>
+              </div>
+              <div class="svc">
+                <button type="button" class="svc-tab" id="svc2" aria-expanded="false" aria-controls="svcp2">Fix and harden</button>
+                <div class="svc-panel" id="svcp2" role="region" aria-labelledby="svc2"><div class="svc-in">
+                  <div class="sheet-bar"><span class="caps">You receive</span><span class="caps">Code review</span></div>
+                  <div class="svc-body"><p>I take an audit’s findings, or my own, into your codebase and prove that each fix holds.</p><ul><li style="--i:0">Patches</li><li style="--i:1">Architecture changes</li><li style="--i:2">Code review</li><li style="--i:3">Retest</li></ul></div>
+                  <div class="sheet-foot"><span>For teams holding a findings list</span><span class="stamp">Fixed</span></div>
+                </div></div>
+              </div>
+              <div class="svc">
+                <button type="button" class="svc-tab" id="svc3" aria-expanded="false" aria-controls="svcp3">AI build and AI security</button>
+                <div class="svc-panel" id="svcp3" role="region" aria-labelledby="svc3"><div class="svc-in">
+                  <div class="sheet-bar"><span class="caps">You receive</span><span class="caps">Agents, assistants</span></div>
+                  <div class="svc-body"><p>AI features built with limits, or hardened if you already have them, then attacked before launch.</p><ul><li style="--i:0">Limited permissions</li><li style="--i:1">Checked answers</li><li style="--i:2">Human approval</li><li style="--i:3">Prompt-injection tests</li></ul></div>
+                  <div class="sheet-foot"><span>For teams adding AI to a real product</span><span class="stamp">Approved</span></div>
+                </div></div>
+              </div>
+              <div class="svc">
+                <button type="button" class="svc-tab" id="svc4" aria-expanded="false" aria-controls="svcp4">DevSecOps and GRC</button>
+                <div class="svc-panel" id="svcp4" role="region" aria-labelledby="svc4"><div class="svc-in">
+                  <div class="sheet-bar"><span class="caps">You receive</span><span class="caps">Monthly</span></div>
+                  <div class="svc-body"><p>Ongoing security without a full-time hire, with guidance toward ISO 27001 and NIST.</p><ul><li style="--i:0">Code review</li><li style="--i:1">Vulnerability scans</li><li style="--i:2">Cloud posture</li><li style="--i:3">Policy guidance</li></ul></div>
+                  <div class="sheet-foot"><span>For mid-market companies</span><span class="stamp">Monthly</span></div>
+                </div></div>
+              </div>
+            </div>
+            <p class="ai-more"><a href="security.html">See all the security work</a></p>
           </div>
         </div>
       </div>
@@ -394,7 +432,7 @@
           <div class="sec-head">
             <h2>Case files</h2>
             <p>Real findings and real builds. Confidential client names are withheld and all details are sanitized.</p>
-            <p style="margin-top: 1.25rem;"><a href="projects.html" class="btn btn-primary">Open all 11 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></p>
+            <p style="margin-top: 1.25rem;"><a href="projects.html" class="btn btn-primary">Open all 12 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></p>
           </div>
 
           <div>
@@ -403,13 +441,13 @@
                 <tr><th scope="col" class="kind">Type</th><th scope="col">Case</th><th scope="col">Outcome</th><th scope="col"><span class="sr-only"></span></th></tr>
               </thead>
               <tbody>
-                <tr class="row-link">
+                <tr class="row-link on-phone" style="--p:1">
                   <td class="kind"><span class="kindtag">Test</span></td>
                   <td><a class="row-a" href="projects.html?tab=case3">The Watch Bazar</a><small>Black-box test, React + Supabase + Django</small></td>
                   <td>16 findings: 1 critical (credentials in the client bundle), 6 high, 3 medium. Every one came with recreation steps, and I fixed them.</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
+                <tr class="row-link on-phone" style="--p:3">
                   <td class="kind"><span class="kindtag">Test</span></td>
                   <td><a class="row-a" href="projects.html?tab=case4">University portal</a><small>Confidential client, gray-box test</small></td>
                   <td>11 findings: 5 critical, including account takeover through the reset flow and a 2FA that accepted any code.</td>
@@ -417,11 +455,23 @@
                 </tr>
                 <tr class="row-link">
                   <td class="kind"><span class="kindtag">Test</span></td>
-                  <td><a class="row-a" href="projects.html?tab=case1">Securiti.ai</a><small>Enterprise SaaS, web and API</small></td>
+                  <td><a class="row-a" href="projects.html?tab=case1">Securiti.ai enterprise test</a><small>Web and API, during my internship</small></td>
                   <td>20+ findings up to critical: IDOR/BOLA, exploit chains with working proofs of concept.</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
+                <tr class="row-link on-phone" style="--p:4">
+                  <td class="kind"><span class="kindtag ai">AI tool</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case7">Agentic pentest framework</a><small>Multi-agent LLM system</small></td>
+                  <td>Maps the attack surface, runs OWASP-based tests and stops for approval before anything destructive. Tunes itself to each organisation.</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link on-phone" style="--p:2">
+                  <td class="kind"><span class="kindtag ai">AI</span></td>
+                  <td><a class="row-a" href="projects.html?tab=case12">PSX Control Tower</a><small>AI agents with human approval</small></td>
+                  <td>Drafts that do not quote the regulation are dropped, injected PDFs are quarantined, and the audit log shows tampering.</td>
+                  <td class="go" aria-hidden="true">→</td>
+                </tr>
+                <tr class="row-link on-phone" style="--p:5">
                   <td class="kind"><span class="kindtag build">Build</span></td>
                   <td><a class="row-a" href="projects.html?tab=case11">HEW Foundation</a><small>Clinic management platform</small></td>
                   <td>Four branches on one deployment, English and Urdu (RTL), branch-level tenant isolation, audit log on every mutation.</td>
@@ -439,17 +489,142 @@
                   <td>Row-level security protecting confidential research, signed URLs for private PDFs, an AI scoring pipeline with injection guardrails.</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
-                <tr class="row-link">
-                  <td class="kind"><span class="kindtag">Tool</span></td>
-                  <td><a class="row-a" href="projects.html?tab=case7">Agentic pentest framework</a><small>Multi-agent LLM system</small></td>
-                  <td>Maps attack surface and runs OWASP-based tests autonomously, with human-in-the-loop guardrails.</td>
-                  <td class="go" aria-hidden="true">→</td>
-                </tr>
               </tbody>
             </table>
-            <a class="ledger-more" href="projects.html">See all 11 case files →</a>
+            <a class="ledger-more" href="projects.html">See all 12 case files →</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- One app from both sides -->
+    <section class="sec" id="both">
+      <div class="container sec-full">
+        <div class="sec-head">
+          <h2>I broke into my own AI app</h2>
+          <p>Drag the divider. On one side is the telemedicine app I built, on the other is what I found when I attacked it.</p>
+        </div>
+        <div class="xray" id="xray">
+          <div class="xray-bar">
+            <p><b>MedAssist</b><span>telemedicine in English and Urdu</span></p>
+            <div class="seg" role="group" aria-label="Choose a view of MedAssist">
+              <button type="button" data-stop="0" aria-pressed="false">Built</button><button type="button" data-stop="1" aria-pressed="true">Both</button><button type="button" data-stop="2" aria-pressed="false">Broken into</button>
+              <div class="seg-on" aria-hidden="true"><span>Built</span><span>Both</span><span>Broken into</span></div>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="layer built" role="group" aria-label="What I built">
+            <div class="block b-chat">
+              <h3>Intake chat</h3>
+              <p class="bubble you" lang="ur" dir="rtl">مجھے دو دن سے کھانسی ہے</p>
+              <p class="bubble" lang="ur" dir="rtl">کھانسی ہلکی ہے یا شدید؟</p>
+              <p class="bubble you" lang="ur" dir="rtl">ہلکی ہے</p>
+              <div class="summary"><b>For the doctor</b><span>Mild cough for two days.</span></div>
+            </div>
+            <div class="block b-rec">
+              <h3>Ahmed Raza</h3>
+              <dl><div><dt>Allergies</dt><dd>Penicillin</dd></div><div><dt>Conditions</dt><dd>Asthma</dd></div><div><dt>Record opened by</dt><dd>Dr. Fatima Rizwan</dd></div></dl>
+            </div>
+            <div class="block b-vis">
+              <h3>Video visit</h3>
+              <p>Today at 10:30 with Dr. Fatima Rizwan</p>
+              <span class="join">Join the call</span>
+            </div>
+            </div>
+            <div class="wipe"><div class="layer broken" role="group" aria-label="What I found when I attacked it">
+            <div class="block b-chat">
+              <h3><span class="wide">Two holes in the chat</span><span class="slim">Scripts could run in the chat</span></h3>
+              <pre>chat.innerHTML = reply</pre>
+              <p>Messages went into the page as HTML, so a script could run in the doctor’s browser.</p>
+              <p class="fixed">Fixed: text is only ever set as text.</p>
+              <pre class="wide">localStorage: Gemini key</pre>
+              <p class="wide">The AI key sat in every visitor’s browser, ready to steal.</p>
+              <p class="fixed wide">Fixed: the key never leaves the server.</p>
+            </div>
+            <div class="block b-rec">
+              <h3>Anyone could read this record</h3>
+              <pre>GET /api/patients/2   <b>200 OK</b></pre>
+              <p>No sign-in needed. Change the number, get the next patient.</p>
+              <p class="fixed">Fixed: every query checks who is asking.</p>
+            </div>
+            <div class="block b-vis">
+              <h3>Strangers could join this call</h3>
+              <pre>socket: join any room   <b>accepted</b></pre>
+              <p>The server believed whatever name the browser sent.</p>
+              <p class="fixed">Fixed: only this doctor and patient get in.</p>
+            </div>
+            </div></div>
+            <div class="divider" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"></path></svg></i></div>
+          </div>
+        </div>
+        <p class="xray-note">Simplified, with an invented patient. The flaws are from version 2, and version 3 fixes them. <a href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">Try it live</a> or <a href="case-studies/medassist.html">read how I broke in</a>.</p>
+      </div>
+    </section>
+
+    <!-- AI engineering -->
+    <section class="sec" id="ai">
+      <div class="container sec-full">
+        <div class="sec-head">
+          <h2>AI engineering, tested like software</h2>
+          <p>I build the whole system around the model: the tools it may use, the rules it cannot break, and the tests that show when it is wrong.</p>
+        </div>
+        <ul class="offers">
+          <li><b>Agents</b> with limited permissions, a full log and human approval.</li>
+          <li><b>Assistants</b> that stay within their sources, in English and Urdu.</li>
+          <li><b>Local models</b> on hardware you control. I run Llama 2 and others, once <a href="ai.html#kernel">inside an operating system kernel</a>.</li>
+          <li><b>Research:</b> first-author paper on <a href="https://github.com/ShariqueBaig/SecureCode-FL" target="_blank" rel="noopener">finding vulnerable code</a>, accepted at ICICT 2027.</li>
+        </ul>
+        <div class="demos" id="demos">
+          <article class="demo">
+            <a class="demo-shot" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/medassist.webp" alt="" width="880" height="520" loading="lazy"></a>
+            <h3>MedAssist</h3>
+            <p>Talk to an AI assistant that speaks English and Urdu, asks about your symptoms and writes the doctor a summary. Pick a demo patient, then open Chat.</p>
+            <div class="demo-links"><a class="btn btn-primary" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" aria-label="Open the MedAssist live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/medassist" target="_blank" rel="noopener" aria-label="MedAssist code on GitHub">Code</a></div>
+          </article>
+          <article class="demo">
+            <a class="demo-shot" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/psx-control-tower.webp" alt="" width="880" height="520" loading="lazy"></a>
+            <h3>PSX Control Tower</h3>
+            <p>AI agents draft changes to market rules and a person approves each one. Watch a hidden attack inside a PDF get caught.</p>
+            <div class="demo-links"><a class="btn btn-primary" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the PSX Control Tower live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener" aria-label="PSX Control Tower code on GitHub">Code</a></div>
+          </article>
+          <article class="demo">
+            <a class="demo-shot" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/demos/disaster-drones.webp" alt="" width="880" height="520" loading="lazy"></a>
+            <h3>Disaster drones</h3>
+            <p>Change how a team of drones works together, and see how many survivors they find before the fire spreads.</p>
+            <div class="demo-links"><a class="btn btn-primary" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the Disaster drones live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/disaster-drones" target="_blank" rel="noopener" aria-label="Disaster drones code on GitHub">Code</a></div>
+          </article>
+          </div>
+        <p class="ai-more">The demos use invented data and run on free hosting, so the first load can take a minute. <a href="ai.html">See all the AI work</a></p>
+      </div>
+    </section>
+
+    <!-- Pentest agent -->
+    <section class="engine" id="engine">
+      <div class="container">
+        <div class="engine-top">
+          <h2>My pentest agent tunes itself to your organisation</h2>
+          <p>The base version works for any organisation. <span class="wide">It learns the endpoints, data and roles as it goes, and I tuned one for security testing at Securiti.ai. </span>Pick a target and watch.</p>
+        </div>
+        <div class="run" id="run" role="group" aria-label="Simulated run of the pentest agent">
+          <div class="run-bar">
+            <div class="seg" role="group" aria-label="Choose a target"><button type="button" aria-pressed="true">Clinic</button><button type="button" aria-pressed="false">Online store</button><button type="button" aria-pressed="false">University</button>
+              <div class="seg-on" aria-hidden="true"><span>Clinic</span><span>Online store</span><span>University</span></div></div>
+            <p class="run-roles"></p>
+          </div>
+          <div class="run-map"><svg class="run-link" aria-hidden="true"><path pathLength="1"></path></svg></div>
+          <div class="run-foot">
+            <p role="status"></p>
+            <div class="run-acts"><button type="button" class="yes">Approve</button><button type="button" class="no">Skip</button><button type="button" class="again">Run it again</button></div>
+          </div>
+        </div>
+        <ol class="loop">
+          <li><h3>Map</h3><p>Lists the endpoints, data models and user roles.</p></li>
+          <li><h3>Plan</h3><p>Splits the target into modules, with a specialist agent for each.</p></li>
+          <li><h3>Test</h3><p>Runs OWASP tests and links small flaws into full attack paths.</p></li>
+          <li class="human"><h3>Ask</h3><p>Stops for my approval before anything destructive.</p></li>
+          <li><h3>Remember</h3><p>Keeps notes on every endpoint, so the next run goes deeper.</p></li>
+        </ol>
+        <p class="more"><a href="projects.html?tab=case7">Read how the agent works</a> <span>This is a simulation with invented targets.</span></p>
       </div>
     </section>
 
@@ -489,6 +664,16 @@
               <div class="xp-meta"><span class="kindtag">Test</span><a class="xp-link" href="projects.html?tab=case1">Case file →</a></div>
             </div>
             <div class="xp-row">
+              <div class="xp-when">Spring 2026</div>
+              <div class="xp-role"><h3>Teaching Assistant, Information Security and Ethics</h3><span class="org">IBA Karachi</span></div>
+              <div class="xp-meta"><span class="kindtag">Teach</span></div>
+            </div>
+            <div class="xp-row">
+              <div class="xp-when">Jun to Jul 2025</div>
+              <div class="xp-role"><h3>Machine Learning Intern</h3><span class="org">TechHorizon Technologies</span></div>
+              <div class="xp-meta"><span class="kindtag ai">AI</span></div>
+            </div>
+            <div class="xp-row">
               <div class="xp-when">Jan 2025 to present</div>
               <div class="xp-role"><h3>Security Consultant</h3><span class="org">The Watch Bazar</span></div>
               <div class="xp-meta"><span class="kindtag">Test</span><a class="xp-link" href="projects.html?tab=case3">Case file →</a></div>
@@ -508,15 +693,17 @@
       <div class="container sec-full">
         <div class="sec-head">
           <h2>How an engagement runs</h2>
-          <p>Methodology-driven, with evidence at every step. Testing ends with a report; for build and fix work it continues into the code.</p>
+          <p>Evidence at every step, whether I am testing your software or building your AI. Build work goes through the security test too.</p>
+          <div class="seg two" id="procSeg" role="group" aria-label="Choose an engagement"><button type="button" aria-pressed="true">Security test</button><button type="button" aria-pressed="false">AI build</button>
+            <div class="seg-on" aria-hidden="true"><span>Security test</span><span>AI build</span></div></div>
         </div>
         <ol class="steps">
-          <li class="step"><h3>Reconnaissance</h3><div class="step-body"><p>Passive and active recon to map the attack surface: technology fingerprinting, subdomain enumeration, API endpoint discovery, client-side source analysis.</p></div></li>
-          <li class="step"><h3>Vulnerability discovery</h3><div class="step-body"><p>Automated scanning (Burp Suite, ZAP, ffuf) combined with manual testing against OWASP WSTG and the Top 10 across the whole stack.</p></div></li>
-          <li class="step"><h3>Exploitation and proof of concept</h3><div class="step-body"><p>Safe, controlled exploitation with evidence: requests, responses, screenshots and reproducible steps. Nothing destructive.</p></div></li>
-          <li class="step"><h3>Business logic testing</h3><div class="step-body"><p>Payment flows, privilege escalation, authentication bypass and workflow manipulation, the things scanners miss.</p></div></li>
-          <li class="step"><h3>Report and remediate</h3><div class="step-body"><p>Executive summary, CVSS-scored findings, reproduction steps and prioritised fixes. For build and fix engagements I write the patch as well.</p></div></li>
-          <li class="step"><h3>Verify and retest</h3><div class="step-body"><p>I rerun the exploit after the fix to confirm it holds, then stay on for ongoing assurance if you want it.</p></div></li>
+          <li class="step"><h3><span class="m-sec">Reconnaissance</span><span class="m-ai">Define the job</span></h3><div class="step-body"><p><span class="m-sec">Passive and active recon to map the attack surface: technology fingerprinting, subdomain enumeration, API endpoint discovery, client-side source analysis.</span><span class="m-ai">What the system may do, what it must never do, and who approves the rest.</span></p></div></li>
+          <li class="step"><h3><span class="m-sec">Vulnerability discovery</span><span class="m-ai">Map the data and the threats</span></h3><div class="step-body"><p><span class="m-sec">Automated scanning (Burp Suite, ZAP, ffuf) combined with manual testing against OWASP WSTG and the Top 10 across the whole stack.</span><span class="m-ai">Where untrusted text gets in, where private data sits, and what is removed before a model sees it.</span></p></div></li>
+          <li class="step"><h3><span class="m-sec">Exploitation and proof of concept</span><span class="m-ai">Build with limits</span></h3><div class="step-body"><p><span class="m-sec">Safe, controlled exploitation with evidence: requests, responses, screenshots and reproducible steps. Nothing destructive.</span><span class="m-ai">Narrow tools, replies checked against a fixed shape, a full log, and human approval for anything that matters.</span></p></div></li>
+          <li class="step"><h3><span class="m-sec">Business logic testing</span><span class="m-ai">Test with the real model</span></h3><div class="step-body"><p><span class="m-sec">Payment flows, privilege escalation, authentication bypass and workflow manipulation, the things scanners miss.</span><span class="m-ai">Mocked tests pass too easily. I test real replies, in every language it speaks, and count the wrong answers.</span></p></div></li>
+          <li class="step"><h3><span class="m-sec">Report and remediate</span><span class="m-ai">Attack it</span></h3><div class="step-body"><p><span class="m-sec">Executive summary, CVSS-scored findings, reproduction steps and prioritised fixes. For build and fix engagements I write the patch as well.</span><span class="m-ai">Prompt injection, hidden text in files, and attempts to pull out private data or talk it past its rules.</span></p></div></li>
+          <li class="step"><h3><span class="m-sec">Verify and retest</span><span class="m-ai">Launch and retest</span></h3><div class="step-body"><p><span class="m-sec">I rerun the exploit after the fix to confirm it holds, then stay on for ongoing assurance if you want it.</span><span class="m-ai">Automated tests before each deploy, then the same attacks again whenever the model or the prompts change.</span></p></div></li>
         </ol>
       </div>
     </section>
@@ -526,10 +713,10 @@
       <div class="container sec-full">
         <div class="sec-head">
           <h2>Tools, and what I test for</h2>
-          <p>Offensive tooling, the stack I build with, and the vulnerability classes behind the findings in my reports, with their CWE or OWASP reference.</p>
+          <p>Offensive tooling, the stack I build with, the AI I work with, and the vulnerability classes behind the findings in my reports, with their CWE or OWASP reference.</p>
         </div>
 
-        <div class="belts" role="group" aria-label="Tools I use and vulnerability classes I test for">
+        <div class="belts" role="group" aria-label="Tools I use, AI I work with and vulnerability classes I test for">
           <span class="caps belt-label">Tools</span>
           <div class="belt" style="--t:70s"><div class="belt-track">
             <ul>
@@ -572,8 +759,6 @@
               <li class="tile"><img src="assets/tools/mitre-attack.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>MITRE ATT&amp;CK</b><small>Adversary techniques</small></span></li>
               <li class="tile"><img src="assets/tools/githubactions.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>GitHub Actions</b><small>CI/CD</small></span></li>
               <li class="tile"><img src="assets/tools/cplusplus.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>C++</b><small>Systems work</small></span></li>
-              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
-              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI features</small></span></li>
               <li class="tile"><img src="assets/tools/sql.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SQL</b><small>Queries and policies</small></span></li>
             </ul>
             <ul aria-hidden="true">
@@ -586,19 +771,50 @@
               <li class="tile"><img src="assets/tools/mitre-attack.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>MITRE ATT&amp;CK</b><small>Adversary techniques</small></span></li>
               <li class="tile"><img src="assets/tools/githubactions.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>GitHub Actions</b><small>CI/CD</small></span></li>
               <li class="tile"><img src="assets/tools/cplusplus.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>C++</b><small>Systems work</small></span></li>
-              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
-              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI features</small></span></li>
               <li class="tile"><img src="assets/tools/sql.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SQL</b><small>Queries and policies</small></span></li>
             </ul>
           </div></div>
+          <span class="caps belt-label">AI engineering</span>
+          <div class="belt" style="--t:80s"><div class="belt-track">
+            <ul>
+              <li class="tile"><img src="assets/tools/claude.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
+              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI assistants</small></span></li>
+              <li class="tile"><img src="assets/tools/meta.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Llama 2</b><small>Local models</small></span></li>
+              <li class="tile"><img src="assets/tools/flower.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Flower</b><small>Federated learning</small></span></li>
+              <li class="tile"><img src="assets/tools/tensorflow.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>TensorFlow</b><small>Deep learning</small></span></li>
+              <li class="tile"><img src="assets/tools/shap.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SHAP</b><small>Explainable AI, with LIME</small></span></li>
+              <li class="tile"><img src="assets/tools/lightgbm.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>LightGBM</b><small>Boosted trees, with XGBoost</small></span></li>
+              <li class="tile"><img src="assets/tools/azure.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Azure AI Speech</b><small>English and Urdu voice</small></span></li>
+              <li class="tile"><img src="assets/tools/nvidia.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>CUDA</b><small>GPU computing</small></span></li>
+              <li class="tile"><img src="assets/tools/streamlit.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Streamlit</b><small>AI apps and demos</small></span></li>
+              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude Code</b><small>AI-assisted coding</small></span></li>
+            </ul>
+            <ul aria-hidden="true">
+              <li class="tile"><img src="assets/tools/claude.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude</b><small>LLM agents</small></span></li>
+              <li class="tile"><img src="assets/tools/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Gemini</b><small>AI assistants</small></span></li>
+              <li class="tile"><img src="assets/tools/meta.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Llama 2</b><small>Local models</small></span></li>
+              <li class="tile"><img src="assets/tools/flower.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Flower</b><small>Federated learning</small></span></li>
+              <li class="tile"><img src="assets/tools/tensorflow.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>TensorFlow</b><small>Deep learning</small></span></li>
+              <li class="tile"><img src="assets/tools/shap.png" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>SHAP</b><small>Explainable AI, with LIME</small></span></li>
+              <li class="tile"><img src="assets/tools/lightgbm.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>LightGBM</b><small>Boosted trees, with XGBoost</small></span></li>
+              <li class="tile"><img src="assets/tools/azure.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Azure AI Speech</b><small>English and Urdu voice</small></span></li>
+              <li class="tile"><img src="assets/tools/nvidia.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>CUDA</b><small>GPU computing</small></span></li>
+              <li class="tile"><img src="assets/tools/streamlit.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Streamlit</b><small>AI apps and demos</small></span></li>
+              <li class="tile"><img src="assets/tools/anthropic.svg" alt="" width="32" height="32" loading="lazy"><span class="tile-text"><b>Claude Code</b><small>AI-assisted coding</small></span></li>
+            </ul>
+          </div></div>
+
           <span class="caps belt-label">Tested for</span>
-          <div class="belt" style="--t:90s"><div class="belt-track">
+          <div class="belt rev" style="--t:90s"><div class="belt-track">
             <ul>
               <li class="tile tile-v"><b>SQL injection</b><code>CWE-89</code></li>
               <li class="tile tile-v"><b>Broken access control</b><code>OWASP A01</code></li>
+              <li class="tile tile-v"><b>Prompt injection</b><code>OWASP LLM01</code></li>
               <li class="tile tile-v"><b>Cross-site scripting</b><code>CWE-79</code></li>
               <li class="tile tile-v"><b>IDOR / BOLA</b><code>CWE-639</code></li>
+              <li class="tile tile-v"><b>AI data leaks</b><code>OWASP LLM02</code></li>
               <li class="tile tile-v"><b>SSRF</b><code>CWE-918</code></li>
+              <li class="tile tile-v"><b>Agents with too much power</b><code>OWASP LLM06</code></li>
               <li class="tile tile-v"><b>2FA bypass</b><code>CWE-287</code></li>
               <li class="tile tile-v"><b>Hardcoded credentials</b><code>CWE-798</code></li>
               <li class="tile tile-v"><b>Information disclosure</b><code>CWE-200</code></li>
@@ -616,9 +832,12 @@
             <ul aria-hidden="true">
               <li class="tile tile-v"><b>SQL injection</b><code>CWE-89</code></li>
               <li class="tile tile-v"><b>Broken access control</b><code>OWASP A01</code></li>
+              <li class="tile tile-v"><b>Prompt injection</b><code>OWASP LLM01</code></li>
               <li class="tile tile-v"><b>Cross-site scripting</b><code>CWE-79</code></li>
               <li class="tile tile-v"><b>IDOR / BOLA</b><code>CWE-639</code></li>
+              <li class="tile tile-v"><b>AI data leaks</b><code>OWASP LLM02</code></li>
               <li class="tile tile-v"><b>SSRF</b><code>CWE-918</code></li>
+              <li class="tile tile-v"><b>Agents with too much power</b><code>OWASP LLM06</code></li>
               <li class="tile tile-v"><b>2FA bypass</b><code>CWE-287</code></li>
               <li class="tile tile-v"><b>Hardcoded credentials</b><code>CWE-798</code></li>
               <li class="tile tile-v"><b>Information disclosure</b><code>CWE-200</code></li>
@@ -636,14 +855,22 @@
           </div></div>
         </div>
 
-        <div class="creds">
+        <div class="creds" role="group" aria-label="Certificates and recognition">
           <div class="cred">
-            <span class="caps">In progress</span>
-            <div><h3>ISC2 Certified in Cybersecurity (CC)</h3><p>Security principles, incident response, network security and access control.</p></div>
+            <span class="caps">December 2026</span>
+            <div><h3>Cyber range challenge for National CERT Pakistan</h3><p>I wrote “The Cloud Bill Yo-Yo”, about attacks that run up a cloud bill, for its CTF Square range. Certificate of appreciation.</p></div>
           </div>
           <div class="cred">
-            <span class="caps">2026</span>
-            <div><h3>Google Cybersecurity Professional Certificate</h3><p>Linux, SQL and Python for security automation; SIEM, IDS and packet analysis. Coursera.</p></div>
+            <span class="caps">In progress</span>
+            <div><h3>ISC2 Certified in Cybersecurity (CC)</h3><p>Official ISC2 course and final assessment completed in January 2026.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">January 2026</span>
+            <div><h3><a href="https://coursera.org/verify/professional-cert/HH55AS4L4L5Z" target="_blank" rel="noopener">Google Cybersecurity Professional Certificate</a></h3><p>Nine courses: Linux, SQL, Python, SIEM, intrusion detection and incident response.</p></div>
+          </div>
+          <div class="cred">
+            <span class="caps">May 2026</span>
+            <div><h3>NVIDIA Certificate of Competency</h3><p>Fundamentals of Accelerated Computing with CUDA Python.</p></div>
           </div>
         </div>
       </div>
@@ -653,7 +880,7 @@
     <section class="contact" id="contact">
       <div class="container">
         <h2>Bring me the app you are worried about.</h2>
-        <p>Whether it is a client project that needs a pentest report, or a product that has to be secure by the time it launches, tell me what you are shipping.</p>
+        <p>Whether it is a client project that needs a pentest report, a product that has to be secure by launch, or an AI feature that has to hold up, tell me what you are shipping.</p>
 
         <div class="contact-actions">
           <a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="btn btn-primary">
@@ -677,12 +904,13 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Sharique Baig</span>
-      <span>Available for agency partnerships and product builds</span>
+      <span>Available for security testing and AI builds</span>
       <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/home.js"></script>
 </body>
 
 </html>

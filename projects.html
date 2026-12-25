@@ -7,7 +7,10 @@
   <meta name="theme-color" content="#eceee7">
   <meta name="color-scheme" content="light">
   <title>Case files | Sharique Baig</title>
-  <meta name="description" content="Sanitized case files: penetration tests with real findings and severities, and secure software shipped live. By Sharique Baig.">
+  <meta name="description" content="Twelve sanitized case files: penetration tests with real findings, AI systems built to be checked, and secure software shipped live.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Case files | Sharique Baig">
+  <meta property="og:description" content="Twelve sanitized case files: penetration tests with real findings, AI systems built to be checked, and secure software shipped live.">
   <meta name="keywords"
     content="penetration testing, white-label pentest, application security, secure software development, DevSecOps, Supabase RLS, Next.js, GRC">
 
@@ -18,6 +21,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
 
   <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
@@ -26,23 +30,22 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body>
+<body class="sub">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + secure engineering</span></a>
+      <a href="index.html" class="brand"><b>Sharique Baig</b><span>Security testing + AI engineering</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#demos">Live demos</a></li>
-        <li><a href="index.html#engagements">Engagements</a></li>
-        <li><a href="projects.html" class="active">Case files</a></li>
-        <li><a href="ai.html">AI work</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Case files</a></li>
+        <li><a href="ai.html">AI engineering</a></li>
         <li><a href="index.html#experience">Experience</a></li>
         <li><a href="index.html#process">Process</a></li>
-        <li><a href="index.html#toolbox">Tools</a></li>
+        <li><a href="hire.html">For employers</a></li>
         <li><a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
       </ul>
     </div>
@@ -52,10 +55,11 @@
   <section class="page-head">
     <div class="container">
       <h1>Case files</h1>
-      <p>Penetration tests with the findings and severities as reported, and software shipped live, with the security decisions that went into it. Sanitized from real engagements; client names withheld.</p>
+      <p>Penetration tests with the findings and severities as reported, AI systems with their defences, and software shipped live. Client details are sanitized.</p>
       <div class="filters" role="group" aria-label="Filter case files">
-        <button class="filter" data-kind="all" aria-pressed="true">All 11</button>
+        <button class="filter" data-kind="all" aria-pressed="true">All 12</button>
         <button class="filter" data-kind="test" aria-pressed="false">Security tests</button>
+        <button class="filter" data-kind="ai" aria-pressed="false">AI systems</button>
         <button class="filter" data-kind="build" aria-pressed="false">Secure builds</button>
         <button class="filter" data-kind="tool" aria-pressed="false">Tooling and GRC</button>
       </div>
@@ -121,7 +125,7 @@
       </div>
 
       <!-- Case Study 2: MedAssist AI Platform -->
-      <div class="case-panel" id="case2" data-kind="build">
+      <div class="case-panel has-demo" id="case2" data-kind="build ai">
         <div class="case-header accordion-toggle">
           <div>
             <h3>MedAssist: Telemedicine Platform</h3>
@@ -135,6 +139,7 @@
           </div>
                   <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
         </div>
+        <a class="case-demo" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" aria-label="MedAssist: open live demo">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
         <div class="case-content">
         <div class="demo-links case-live"><a class="btn btn-primary" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a></div>
         <div class="case-stats">
@@ -173,6 +178,71 @@
             <div class="finding-text">
               <h4>Video calls in private rooms</h4>
               <p>WebRTC carries the call. Only the patient and doctor of that appointment can join, and the database refuses two bookings for the same slot.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Case Study 12: PSX Control Tower -->
+      <div class="case-panel has-demo" id="case12" data-kind="ai">
+        <div class="case-header accordion-toggle">
+          <div>
+            <h3>PSX Control Tower: AI Agents with Human Approval</h3>
+            <p>Agents read a new market regulation and draft the rule changes. A person approves each one. An academic demo on synthetic data.</p>
+          </div>
+          <div class="case-meta">
+            <span class="case-meta-tag">LLM Agents</span>
+            <span class="case-meta-tag">Python + Streamlit</span>
+            <span class="case-meta-tag">Prompt Injection</span>
+          </div>
+                  <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        </div>
+        <a class="case-demo" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" aria-label="PSX Control Tower: open live demo">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
+        <div class="case-content">
+        <div class="demo-links case-live"><a class="btn btn-primary" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">Open live demo</a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener">Code</a></div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">237</div>
+            <div class="case-stat-label">Automated Tests</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">SHA-256</div>
+            <div class="case-stat-label">Audit Chain</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">HITL</div>
+            <div class="case-stat-label">Every Change</div>
+          </div>
+        </div>
+
+        <div class="findings-list">
+          <div class="finding-item">
+            <span class="severity-badge tag">Attack</span>
+            <div class="finding-text">
+              <h4>Hidden instructions in a PDF</h4>
+              <p>A test document hides white text that tells the AI to clear an investor. The file is quarantined before a model sees it.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Grounding</span>
+            <div class="finding-text">
+              <h4>Quote the source or be dropped</h4>
+              <p>Each proposed change must copy its sentence from the regulation word for word. If the quote is not in the document, the draft is dropped.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Authority</span>
+            <div class="finding-text">
+              <h4>The agent can only ask</h4>
+              <p>Scanners can be fooled, so AI output has no authority. Agents file requests, and the requester and approver must be different.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Audit</span>
+            <div class="finding-text">
+              <h4>A log that shows tampering</h4>
+              <p>Each entry carries the hash of the one before it, so an edited record is detected. ID numbers, phones, emails and IBANs are removed before any model call.</p>
             </div>
           </div>
         </div>
@@ -464,11 +534,11 @@
       </div>
 
       <!-- Case Study 7: Agentic AI Pentester -->
-      <div class="case-panel" id="case7" data-kind="tool">
+      <div class="case-panel" id="case7" data-kind="tool ai">
         <div class="case-header accordion-toggle">
           <div>
             <h3>Agentic AI Penetration-Testing Framework</h3>
-            <p>Architected an autonomous hierarchical multi-agent system (Claude/LLMs) that maps attack surfaces and executes OWASP-based test matrices.</p>
+            <p>A team of AI agents that maps an application, runs OWASP tests and asks before anything destructive. The base version tunes itself to each organisation; I tuned one at Securiti.ai.</p>
           </div>
           <div class="case-meta">
             <span class="case-meta-tag">LLM Agents</span>
@@ -484,8 +554,8 @@
             <div class="case-stat-label">System Type</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-num">100%</div>
-            <div class="case-stat-label">Methodology Fit</div>
+            <div class="case-stat-num">3</div>
+            <div class="case-stat-label">Agent Layers</div>
           </div>
           <div class="case-stat">
             <div class="case-stat-num">HITL</div>
@@ -566,8 +636,9 @@
           </div>
         </div>
       </div>
+      </div>
 
-      <div class="case-panel" id="case9" data-kind="build">
+      <div class="case-panel has-demo" id="case9" data-kind="build ai">
         <div class="case-header accordion-toggle">
           <div>
             <h3>ImpactAlign &amp; ImpactAlign SDG</h3>
@@ -580,6 +651,7 @@
           </div>
           <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
         </div>
+        <a class="case-demo" href="https://www.impactalign.org/" target="_blank" rel="noopener" aria-label="ImpactAlign &amp; ImpactAlign SDG: open live site">Live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
         <div class="case-content">
         <div class="demo-links case-live"><a class="btn btn-primary" href="https://www.impactalign.org/" target="_blank" rel="noopener">Open live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a></div>
         <div class="case-stats">
@@ -630,7 +702,7 @@
         </div>
       </div>
 
-      <div class="case-panel" id="case10" data-kind="build">
+      <div class="case-panel has-demo" id="case10" data-kind="build">
         <div class="case-header accordion-toggle">
           <div>
             <h3>PSC Bundle: PlayStation Store for Pakistan</h3>
@@ -643,6 +715,7 @@
           </div>
           <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
         </div>
+        <a class="case-demo" href="https://pscbundle.com/" target="_blank" rel="noopener" aria-label="PSC Bundle: open live store">Live store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
         <div class="case-content">
         <div class="demo-links case-live"><a class="btn btn-primary" href="https://pscbundle.com/" target="_blank" rel="noopener">Open live store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a></div>
         <div class="case-stats">
@@ -686,7 +759,7 @@
         </div>
       </div>
 
-      <div class="case-panel" id="case11" data-kind="build">
+      <div class="case-panel has-demo" id="case11" data-kind="build">
         <div class="case-header accordion-toggle">
           <div>
             <h3>HEW Foundation: Clinic Management Platform</h3>
@@ -699,6 +772,7 @@
           </div>
           <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
         </div>
+        <a class="case-demo" href="https://app.hewfoundation.org.pk/" target="_blank" rel="noopener" aria-label="HEW Foundation: open live site">Live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
         <div class="case-content">
         <div class="demo-links case-live"><a class="btn btn-primary" href="https://app.hewfoundation.org.pk/" target="_blank" rel="noopener">Open live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a></div>
         <div class="case-stats">
@@ -740,14 +814,14 @@
           </div>
         </div>
         </div>
-      </div>
+    </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
       <div class="container">
         <h2>Bring me the app you are worried about.</h2>
-        <p>Whether it is a client project that needs a pentest report, or a product that has to be secure by the time it launches, tell me what you are shipping.</p>
+        <p>Whether it is a client project that needs a pentest report, a product that has to be secure by launch, or an AI feature that has to hold up, tell me what you are shipping.</p>
 
         <div class="contact-actions">
           <a href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener" class="btn btn-primary">
@@ -770,7 +844,7 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Sharique Baig</span>
-      <span>Available for agency partnerships and product builds</span>
+      <span>Available for security testing and AI builds</span>
       <a href="hire.html">Hiring? See the page for employers</a>
     </div>
   </footer>
