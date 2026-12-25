@@ -30,4 +30,5 @@ Precise, plain, unhyped. Written like a findings report: specific nouns, real nu
 ## Constraints
 - Case studies are sanitized; confidential client names stay withheld.
 - No build step, no framework, no dependencies.
+- Browsers cache CSS and JS for four hours. When either changes, raise `?v=N` on every css/ and js/ link in all six HTML files, or returning visitors get new pages with old scripts.
 - Existing deep links `projects.html?tab=caseN` must keep working.
