@@ -1,4 +1,4 @@
-/* Employers page: role card, work list, proof figures and the three fields. Uses slideSeg and calm from script.js. */
+/* Employers page: role card, work list, and proof figures. Uses slideSeg, showField and calm from script.js. */
 (function () {
   const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const still = e => calm.matches || e.detail === 0; // key presses and reduced motion switch at once
@@ -13,17 +13,20 @@
     if (n < 0) return;
     slideSeg(fit.querySelector('.seg'), n, ms);
     panels.forEach((p, i) => p.classList.toggle('on', i === n));
-    field(kind, 0); // same field in the phone tabs further down
-    // The CV request says which role it is about
+    showField(kind, 0); // same field in the phone tabs further down
+  }
+  // Once someone picks a role, the CV request says which one. Until then it is just "CV request".
+  function subject(kind) {
     document.querySelectorAll('a[href*="subject=CV"]').forEach(a => {
       a.href = 'mailto:shariquebaig0@gmail.com?subject=' + encodeURIComponent('CV request, ' + names[kind]);
     });
   }
   roles.forEach(b => b.addEventListener('click', e => {
-    if (b.getAttribute('aria-pressed') === 'true') return;
+    if (b.getAttribute('aria-pressed') === 'true') { subject(b.dataset.kind); return; }
     fit.classList.add('used');
     fit.classList.toggle('instant', still(e));
     role(b.dataset.kind, still(e) ? 0 : 260);
+    subject(b.dataset.kind);
   }));
 
   // ── Work list: rows that stay glide to their new place, new ones fade in ──
@@ -67,25 +70,11 @@
   fit.querySelectorAll('.fit-go').forEach(a => a.addEventListener('click', () => pick(a.dataset.kind, 0)));
 
 
-  // ── Three fields: side by side on wide screens, tabs on phones ──
-  const tracks = document.getElementById('tracks'), trackSeg = document.getElementById('trackSeg');
-  const tabs = [...trackSeg.querySelectorAll('button')];
-  function field(kind, ms) {
-    const n = tabs.findIndex(b => b.dataset.kind === kind);
-    if (n < 0) return;
-    slideSeg(trackSeg, n, ms);
-    tracks.querySelectorAll('.track').forEach((t, i) => t.classList.toggle('on', i === n));
-  }
-  tabs.forEach(b => b.addEventListener('click', e => {
-    tracks.classList.toggle('used', !still(e));
-    field(b.dataset.kind, still(e) ? 0 : 260);
-  }));
-
   list(0);
   slideSeg(seg, 0);
   role('test', 0);
   const asked = new URLSearchParams(location.search).get('kind'); // hire.html?kind=ai opens on that role
-  if (names[asked]) { role(asked, 0); pick(asked, 0); }
+  if (names[asked]) { role(asked, 0); pick(asked, 0); subject(asked); }
 
   // ── Phones: long lists become compact rows that open on tap ──
   const phone = matchMedia('(max-width: 640px)');
@@ -117,8 +106,8 @@
   syncTaps();
   phone.addEventListener('change', syncTaps);
 
-  // ── Figures and fields play once, when they come into view ──
-  const plays = [...document.querySelectorAll('.fig, #tracks')];
+  // ── Figures play once, when they come into view ──
+  const plays = [...document.querySelectorAll('.fig')];
   if (calm.matches || !('IntersectionObserver' in window)) { plays.forEach(p => p.classList.add('play')); return; }
   let last = 0;
   const io = new IntersectionObserver(es => es.forEach(e => {

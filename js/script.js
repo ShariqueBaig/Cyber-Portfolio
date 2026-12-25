@@ -106,6 +106,30 @@ function slideSeg(seg, n, ms) {
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+// ── Three fields of work: side by side on wide screens, tabs on phones ──
+const tracks = document.getElementById('tracks'), trackSeg = document.getElementById('trackSeg');
+function showField(kind, ms) {
+  const n = tracks ? [...trackSeg.querySelectorAll('button')].findIndex(b => b.dataset.kind === kind) : -1;
+  if (n < 0) return;
+  slideSeg(trackSeg, n, ms);
+  tracks.querySelectorAll('.track').forEach((t, i) => t.classList.toggle('on', i === n));
+}
+if (tracks) {
+  trackSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
+    const instant = calm.matches || e.detail === 0;
+    tracks.classList.toggle('used', !instant);
+    showField(b.dataset.kind, instant ? 0 : 260);
+  }));
+  showField('test', 0);
+  if (calm.matches || !('IntersectionObserver' in window)) tracks.classList.add('play');
+  else {
+    const seen = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { tracks.classList.add('play'); seen.disconnect(); }
+    }, { threshold: 0.2 });
+    seen.observe(tracks);
+  }
+}
+
 // ── Copy email ──
 const copyBtn = document.getElementById('copyEmail');
 const copyNote = document.getElementById('copyNote');
