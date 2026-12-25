@@ -428,13 +428,12 @@ if (copyBtn) {
   phone.addEventListener('change', syncRows);
 
   // Bottom action bar
-  const onProjects = /projects/.test(location.pathname);
   const onHire = /\/hire(\.html)?$/.test(location.pathname);
   const up = /\/case-studies\//.test(location.pathname) ? '../' : ''; // case studies sit one folder down
   const dock = document.createElement('nav');
   dock.className = 'dock hide';
   dock.setAttribute('aria-label', 'Quick actions');
-  dock.innerHTML = (onProjects ? '<a href="index.html">Home</a>' : `<a href="${up}projects.html">Case files</a>`) +
+  dock.innerHTML = `<a href="${up}index.html#demos">Live demos</a>` +
     (onHire ? '<a class="primary" href="mailto:shariquebaig0@gmail.com?subject=CV%20request">Ask for my CV</a>'
       : '<a class="primary" href="https://calendly.com/shariquebaig/new-meeting" target="_blank" rel="noopener">Book a call</a>');
   document.body.appendChild(dock);

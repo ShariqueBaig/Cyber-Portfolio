@@ -35,6 +35,7 @@
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#demos">Live demos</a></li>
         <li><a href="../index.html#engagements">Engagements</a></li>
         <li><a href="../projects.html">Case files</a></li>
         <li><a href="../ai.html">AI work</a></li>
@@ -86,7 +87,7 @@ db.get(&#x27;SELECT * FROM appointments WHERE id = ? AND doctor_id = ?&#x27;, [i
     <p>Fixed rules look for emergencies before a model is called, so a persuasive message cannot talk the AI out of an emergency warning. Replies are checked against a fixed shape, and the AI cannot book, prescribe or change a record.</p>
 
     <h2>Proof</h2>
-    <p>43 automated tests cover access between accounts, call privacy, double booking, sessions and bad AI output. Moving to a cloud host exposed one more: Azure adds a port to each visitor's address, so the password-guessing limit would have reset on every connection. I fixed it before launch, with a test.</p>
+    <p>48 automated tests cover access between accounts, call privacy, double booking, sessions and bad AI output. Moving to a cloud host exposed one more: Azure adds a port to each visitor's address, so the password-guessing limit would have reset on every connection. I fixed it before launch, with a test.</p>
 
     <h2>Limits</h2>
     <p>I tested my own work, which is weaker than an independent review. It is still a demo: there is no encryption at rest or two-step sign-in for doctors, and no clinician has reviewed the emergency rules. The full list is in the <a href="https://github.com/ShariqueBaig/medassist/blob/main/docs/SECURITY.md">security notes</a>.</p>

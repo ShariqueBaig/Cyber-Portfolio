@@ -36,6 +36,7 @@
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 
       <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#demos">Live demos</a></li>
         <li><a href="index.html#engagements">Engagements</a></li>
         <li><a href="projects.html">Case files</a></li>
         <li><a href="ai.html" class="active">AI work</a></li>
@@ -57,6 +58,7 @@
             Email me
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
+          <a href="index.html#demos" class="btn btn-quiet">Try the live demos</a>
           <a href="https://github.com/ShariqueBaig" target="_blank" rel="noopener" class="btn btn-quiet">Code on GitHub</a>
         </div>
       </div>
@@ -76,6 +78,7 @@
               <span class="case-meta-tag">WebRTC</span>
               <span class="case-meta-tag">Azure</span>
             </div>
+            <div class="demo-links"><a class="btn btn-primary" href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener" aria-label="Open the MedAssist live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/medassist" target="_blank" rel="noopener" aria-label="MedAssist code on GitHub">Code</a></div>
           </div>
 
           <div>
@@ -85,7 +88,7 @@
                 <div class="case-stat-label">Demo</div>
               </div>
               <div class="case-stat">
-                <div class="case-stat-num">43</div>
+                <div class="case-stat-num">48</div>
                 <div class="case-stat-label">Automated tests</div>
               </div>
               <div class="case-stat">
@@ -100,6 +103,13 @@
                 <div class="finding-text">
                   <h4>Questions that follow the answers</h4>
                   <p>Gemini asks one short question at a time, in the language the patient uses. The app accepts only the fields it asked for, and it does not offer a booking while a question is still open.</p>
+                </div>
+              </div>
+              <div class="finding-item">
+                <span class="severity-badge tag">Voice</span>
+                <div class="finding-text">
+                  <h4>A face that speaks each reply</h4>
+                  <p>The server turns the reply into English or Urdu speech and gets the time of every mouth shape. The browser draws matching mouth frames of an AI-generated doctor, so any answer can be spoken without making a new video. A label on the picture says it is AI.</p>
                 </div>
               </div>
               <div class="finding-item">
@@ -125,7 +135,7 @@
               </div>
             </div>
 
-            <p class="ledger-note"><a href="https://medassist-sharique.azurewebsites.net/" target="_blank" rel="noopener">Open the demo</a> (invented patients) or <a href="https://github.com/ShariqueBaig/medassist" target="_blank" rel="noopener">read the code</a>. How I broke into the first version and rebuilt it: <a href="case-studies/medassist.html">case study</a>.</p>
+            <p class="ledger-note">The demo uses invented patients. How I broke into the first version and rebuilt it: <a href="case-studies/medassist.html">case study</a>.</p>
           </div>
         </div>
       </div>
@@ -145,6 +155,7 @@
               <span class="case-meta-tag">LLM agents</span>
               <span class="case-meta-tag">Maker-checker</span>
             </div>
+            <div class="demo-links"><a class="btn btn-primary" href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the PSX Control Tower live demo">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener" aria-label="PSX Control Tower code on GitHub">Code</a></div>
           </div>
 
           <div>
@@ -194,7 +205,7 @@
               </div>
             </div>
 
-            <p class="ledger-note"><a href="https://shariquebaig-psx-control-tower-apphome-dnodpp.streamlit.app/" target="_blank" rel="noopener">Open the demo</a> or <a href="https://github.com/ShariqueBaig/psx-control-tower" target="_blank" rel="noopener">read the code</a>. The public demo uses a predictable stand-in for the model, so it costs nothing to run and always behaves the same way.</p>
+            <p class="ledger-note">The public demo uses a predictable stand-in for the model, so it costs nothing to run and always behaves the same way.</p>
           </div>
         </div>
       </div>
@@ -359,13 +370,13 @@
                 </tr>
                 <tr class="row-link">
                   <td class="kind"><span class="kindtag">Research</span></td>
-                  <td><a class="row-a" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Disaster drones</a><small>Search with unreliable sensors, live demo</small></td>
+                  <td><a class="row-a" href="https://disaster-drones.streamlit.app/" target="_blank" rel="noopener">Disaster drones</a><small>Search with unreliable sensors</small><span class="try">Open live demo ↗</span></td>
                   <td>On 200 unseen maps, sharing one map made the drones worse: survivors found fell from 48% to 23%. Splitting the area raised it to 72%.</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
                 <tr class="row-link">
                   <td class="kind"><span class="kindtag">Research</span></td>
-                  <td><a class="row-a" href="https://shariquebaig.github.io/xai-credit-surrogate/" target="_blank" rel="noopener">Six Lines vs the Black Box</a><small>Explainable AI, LightGBM</small></td>
+                  <td><a class="row-a" href="https://shariquebaig.github.io/xai-credit-surrogate/" target="_blank" rel="noopener">Six Lines vs the Black Box</a><small>Explainable AI, LightGBM</small><span class="try">Open the page ↗</span></td>
                   <td>A 4,441-tree credit model (AUC 0.795) explained with a six-line scorecard (AUC 0.743).</td>
                   <td class="go" aria-hidden="true">→</td>
                 </tr>
