@@ -57,7 +57,7 @@
       <h1>Case files</h1>
       <p>Penetration tests with the findings and severities as reported, AI systems with their defences, and software shipped live. Client details are sanitized.</p>
       <div class="filters" role="group" aria-label="Filter case files">
-        <button class="filter" data-kind="all" aria-pressed="true">All 12</button>
+        <button class="filter" data-kind="all" aria-pressed="true">All 14</button>
         <button class="filter" data-kind="test" aria-pressed="false">Security tests</button>
         <button class="filter" data-kind="ai" aria-pressed="false">AI systems</button>
         <button class="filter" data-kind="build" aria-pressed="false">Secure builds</button>
@@ -815,6 +815,121 @@
         </div>
         </div>
     </div>
+
+      <!-- Case Study 13: LedgerVote -->
+      <div class="case-panel" id="case13" data-kind="build">
+        <div class="case-header accordion-toggle">
+          <div>
+            <h3>LedgerVote: Tamper-Evident Campus Elections</h3>
+            <p>Ballots go into Azure SQL ledger tables, so even the database owner cannot change or delete one. A course project, taken offline after grading.</p>
+          </div>
+          <div class="case-meta">
+            <span class="case-meta-tag">Azure SQL Ledger</span>
+            <span class="case-meta-tag">Node.js + App Service</span>
+            <span class="case-meta-tag">Managed Identity</span>
+          </div>
+          <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        </div>
+        <div class="case-content">
+        <div class="demo-links case-live"><a class="btn btn-quiet" href="https://github.com/ShariqueBaig/ledgervote" target="_blank" rel="noopener">Code and screenshots</a></div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">5</div>
+            <div class="case-stat-label">Ledger Tables</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">1</div>
+            <div class="case-stat-label">Vote per Person, Enforced in SQL</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">0</div>
+            <div class="case-stat-label">Database Passwords</div>
+          </div>
+        </div>
+
+        <div class="findings-list">
+          <div class="finding-item">
+            <span class="severity-badge tag">Integrity</span>
+            <div class="finding-text">
+              <h4>The owner's edit is refused</h4>
+              <p>An UPDATE or DELETE on a ballot, run as the database owner, fails with error 37359. Every transaction is hashed into a chain that the database can re-verify.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Access</span>
+            <div class="finding-text">
+              <h4>The app can only call procedures</h4>
+              <p>It may execute stored procedures and is denied every table. The database accepts no passwords and is reached over a private endpoint.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Limit</span>
+            <div class="finding-text">
+              <h4>What it does not hide</h4>
+              <p>Both rows of a vote are written in one transaction, so a database administrator could match voter to choice. A real election would have to break that link.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Case Study 14: Archery Scoring -->
+      <div class="case-panel has-demo" id="case14" data-kind="build">
+        <div class="case-header accordion-toggle">
+          <div>
+            <h3>Archery Scoring: Competitions Run From Phones</h3>
+            <p>Board allocation, scoring at the target on a phone, organizer approval and a public live leaderboard.</p>
+          </div>
+          <div class="case-meta">
+            <span class="case-meta-tag">Next.js</span>
+            <span class="case-meta-tag">Postgres</span>
+            <span class="case-meta-tag">Offline-tolerant PWA</span>
+          </div>
+          <div class="accordion-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        </div>
+        <a class="case-demo" href="https://archery-tournament-eight.vercel.app/" target="_blank" rel="noopener" aria-label="Archery Scoring: open live demo">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
+        <div class="case-content">
+        <div class="demo-links case-live"><a class="btn btn-primary" href="https://archery-tournament-eight.vercel.app/" target="_blank" rel="noopener">Open live demo</a></div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">QR+PIN</div>
+            <div class="case-stat-label">Scorer Access</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">Offline</div>
+            <div class="case-stat-label">Scores Queue on the Phone</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">PDF</div>
+            <div class="case-stat-label">Signed Score Sheets</div>
+          </div>
+        </div>
+
+        <div class="findings-list">
+          <div class="finding-item">
+            <span class="severity-badge tag">Reliability</span>
+            <div class="finding-text">
+              <h4>Scoring keeps working without signal</h4>
+              <p>Every change waits in an outbox on the phone and is sent in order when the connection returns. A retry is never applied twice.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Trust</span>
+            <div class="finding-text">
+              <h4>A score counts after approval</h4>
+              <p>Each set can carry a target photo and the archers' signatures, and only what the organizer approves reaches the results.</p>
+            </div>
+          </div>
+          <div class="finding-item">
+            <span class="severity-badge tag">Access</span>
+            <div class="finding-text">
+              <h4>Scorers see only their boards</h4>
+              <p>A private link and a PIN open the assigned boards and nothing else, and the organizer can revoke them.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
     </div>
   </section>
 
